@@ -1,0 +1,25 @@
+# Aprenda a jogar e a criar mapas
+
+Guias em português para PUBG no PC, em primeira (FPP) e terceira pessoa (TPP).
+
+## Jogar melhor
+
+- [O que treinar](o-que-treinar.md): as oito habilidades e uma rotina de 15 a 20 minutos.
+- [Peeks](peeks.md): sair da cobertura, atirar e voltar, com as teclas e os tempos de cada técnica.
+
+## Usar os mapas
+
+- [Baixar e jogar](../README.md#como-jogar)
+
+## Criar mapas
+
+- [Guia de mapas TDM](../.claude/skills/pubg-ugc-treino/references/mapa-tdm.md)
+- [Circuitos prontos para treino](../.claude/skills/pubg-ugc-treino/references/receitas.md)
+- [Dispositivos do editor](../.claude/skills/pubg-ugc-treino/references/dispositivos.md)
+- [Medidas das peças](../.claude/skills/pubg-ugc-treino/references/pecas.md)
+- [Teclas e limites do editor](../.claude/skills/pubg-ugc-treino/references/editor.md)
+
+## Em construção
+
+- [Centro de treino](../.claude/skills/pubg-ugc-treino/references/centro-treino.md): plano e andamento dos mapas de treino.
+- [Site](plano-do-site.md): plano para reunir mapas e aulas num só lugar.

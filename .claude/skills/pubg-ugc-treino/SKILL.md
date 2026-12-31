@@ -14,6 +14,9 @@ O Claude projeta e diagnostica; o usuário monta (ou carrega o `.pugc` gerado) e
 - [references/receitas.md](references/receitas.md): circuitos prontos para treino, medidas e diagnóstico.
 - [references/pecas.md](references/pecas.md): medidas das peças de cenário e lições de montagem.
 - [references/mapa-tdm.md](references/mapa-tdm.md): **comece aqui para um mapa TDM novo**: fluxo, medidas aprovadas, regras do usuário, circuitos e conferências.
+- [references/centro-treino.md](references/centro-treino.md): **comece aqui para um mapa de treino**: estações, andamento, técnicas de peek, limites e provas pendentes.
+- [references/peeks.md](references/peeks.md): peeks do NIXZYEE com teclas, tempos medidos e configurações.
+- `docs/`, na raiz do projeto: guias para jogadores e plano do site. O que servir a quem quer aprender vai para lá, em linguagem simples; aqui ficam as notas de construção.
 - `scripts/`: baixar dados, desenhar e conferir um mapa gerado. A lista de comandos está em `mapa-tdm.md`.
 
 ## Fluxo

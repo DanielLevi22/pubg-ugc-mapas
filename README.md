@@ -16,6 +16,14 @@ Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra e
 | **Armazém** | TDM até 4x4 | Galpão industrial inspirado no Warehouse do PUBG Mobile | [mapa-armazem](mapa-armazem) |
 | **Recuo** | Treino | Área para controlar o recuo de Beryl, AUG, Mk12 e Dragunov | [mapa-recuo](mapa-recuo) |
 
+Feitos para a versão **2612.1.1** do jogo.
+
+## Aprender
+
+- [O que treinar](docs/o-que-treinar.md): as oito habilidades e uma rotina de 15 a 20 minutos.
+- [Peeks](docs/peeks.md): teclas e tempos de cada técnica, para FPP e TPP.
+- [Todos os guias](docs/README.md), incluindo como criar mapas.
+
 ## Como jogar
 
 **Você precisa de** PUBG no PC. Quem cria a sala precisa do BATTLEGROUNDS Plus.
@@ -115,6 +123,7 @@ mapa-vila/        mapa Vila: arquivos .pugc, script e imagens
 mapa-porto/       mapa Porto: arquivos .pugc, script e imagens
 mapa-armazem/     mapa Armazém
 mapa-recuo/       treino de recuo e ficha de montagem
+docs/             guias para jogar melhor e plano do site
 .claude/skills/   guia, medidas e ferramentas (também usados pelo Claude Code)
 ```
 
