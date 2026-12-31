@@ -68,6 +68,8 @@ def busca(o, sobe=4, desce=30):
             b = col[a] | 1 << (G - 1)
             for q in range(k + sobe, max(G, k - desce) - 1, -1):
                 if b >> (q - 1) & 1 and not lar[a] & (((1 << 13) - 1) << 4 << q):
+                    if q > k + 4 and col[n] >> (k + 5) & ((1 << (q + 8 - k)) - 1):  # teto em cima de quem escala
+                        continue
                     if (a, q) not in d:
                         d[a, q] = d[e] + 1
                         f.append((a, q))

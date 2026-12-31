@@ -44,6 +44,20 @@ Metros, em relação ao pivô: X / Y / Z. Medido nas malhas em 2026-12-30; a col
 | 16037 / 16038 | tambor azul / vermelho | ±0,4 | ±0,4 | 0..1,1 | |
 | 15004 / 15005 | árvore laranja / verde | cerca de 30 m de copa; usar escala 0,36 | | | |
 
+### Porto
+
+| ID | Peça | X | Y | Z | Observação |
+|---|---|---|---|---|---|
+| 10519 | armazém de telhado azul | ±16,8 | -7,8..9,3 | -3,9..11,9 | porta nos 4 lados, piso em 0,14, já tem carga dentro |
+| 10408 | peixaria mobiliada | -10,3..13,9 | -5,7..13,6 | -3..5,7 | piso em 0,5 (usar z -0,2) |
+| 10074 | pórtico de carga | -9,6..12,6 | ±20,3 | 0..26,5 | tem escada até o topo |
+| 10462 | navio cargueiro | ±17,6 | ±73 | -24,4..27,6 | casa média; só paisagem |
+| 10460 | farol vermelho | -4,5..9,2 | ±4,5 | -3..31,5 | |
+| 10469 | guindaste de torre | ±11,7 | -24,6..66 | -3..92 | |
+| 10312 / 10311 / 10225 | locomotiva / vagão plataforma / vagão fechado | ±7,1 / ±8,7 / ±5,1 | ±1,8 / ±2,2 / ±1,4 | 0..5,3 / 0..2 / 0..4,5 | |
+| 14014 / 14016 | escada amarela com corrimão | -2,3..0 | -6,5..0 / -3,1..0 | degrau de cima em 3,7 / 1,65 | a altura total da malha inclui o corrimão; sobe para -Y |
+| 16046 | bloco de concreto | ±1,8 | ±1,8 | 0..3,7 | |
+
 ## Lições
 
 - Escala mínima 0,1: com o piso, um lado precisa ter 0,5 m ou mais (13002) e o outro 1 m ou mais.

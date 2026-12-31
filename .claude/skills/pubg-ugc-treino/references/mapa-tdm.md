@@ -29,6 +29,8 @@ Aprendido no Armazém (v1 a v6), no Templo (v1 a v3) e na Vila (com passarela), 
 - **Prédio fechado no centro**, com porta nos quatro lados: tapa a visão de base a base e cria luta de perto. Dentro, caixas de 1,2 m e **um bloqueio de 3 m no meio**, porque portas alinhadas viram linha de tiro entre as bases.
 - Ponto alto: quem está em cima atira por cima de muro de 1,2 m. Embaixo, ponha prédios, telhados ou bloqueios altos no caminho do adversário, e confira com `anda.py` quanto do mapa se vê lá de cima.
 - Escada: a peça 14020 tem o primeiro degrau alto demais. Use dois lances de 1,3 m com o alicerce enterrado, como na Vila; confira com `anda.py` se dá para subir.
+- Peça com escada própria (guindaste 10074, torres) pode levar a 26 m de altura. Erga sobre blocos (16046) ou deixe fora do muro, e confira a altura máxima alcançável.
+- Peças que não podem ser espelhadas (casas) mudam o caminho de um lado: no Porto deu 63 e 70 m até o centro. Meça para as duas equipes.
 - Muros baixos não tapam a visão. Quem tapa são os prédios, então distribua-os pelo mapa.
 - Baixar uma construção grande também abre linhas de visão. Meça de novo depois de cada mudança de altura.
 - Cor identifica o **lado do mapa**, não a equipe, porque as bases trocam a cada rodada.
@@ -74,6 +76,8 @@ python anda.py   PASTA MAPA.pugc GERADOR.py ponte:0,25,0.57 # caminhos, fuga, vi
 `corte.py PASTA ID [z0 z1 célula]` desenha a planta de uma peça, para achar portas e paredes de um prédio.
 
 Referência da Vila (`mapa-vila/gerar_vila.py`, com passarela a 2,6 m, aprovada pelo usuário): 0 linha saída-saída, visão mediana do chão 12%, 63 e 64 m até o mercado, 73 m até a passarela, 80 m até a feira e 83 m até a avenida. Da passarela se acerta 25% do chão de um lado e 34% do outro, com cobertura a 2,4 m (mediana) e 8,5 m no pior ponto.
+
+Referência do Porto (`mapa-porto/gerar_porto.py`, ainda sem teste no jogo): 0 linha saída-saída, visão mediana do chão 11%, plataforma a 2,68 m com 25 a 28% do chão exposto e cobertura a 1,7 m (mediana) e 6 m no pior ponto.
 
 Referência do Templo oficial: nenhum spawn preso, fuga 0, 1 linha de tiro saída-saída em 625, visão mediana do chão perto de 28%, ponte 41%, torre 38%.
 
