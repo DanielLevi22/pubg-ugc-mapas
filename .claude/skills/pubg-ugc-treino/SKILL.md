@@ -14,7 +14,7 @@ O Claude projeta e diagnostica; o usuário monta (ou carrega o `.pugc` gerado) e
 - [references/receitas.md](references/receitas.md): circuitos prontos para treino, medidas e diagnóstico.
 - [references/pecas.md](references/pecas.md): medidas das peças de cenário e lições de montagem.
 - [references/mapa-tdm.md](references/mapa-tdm.md): **comece aqui para um mapa TDM novo**: fluxo, medidas aprovadas, regras do usuário, circuitos e conferências.
-- `scripts/`: baixar dados, desenhar e conferir um mapa gerado.
+- `scripts/`: baixar dados, desenhar e conferir um mapa gerado. A lista de comandos está em `mapa-tdm.md`.
 
 ## Fluxo
 
@@ -50,6 +50,6 @@ Use os nomes em PT-BR com o inglês entre parênteses, pois o idioma do jogo pod
 
 ## Arquivos .pugc
 
-Para entregar um mapa pronto, use os geradores do projeto como base: `mapa-templo/gerar_templo.py` (TDM 4x4, modelo oficial), `mapa-armazem/gerar_armazem.py` (TDM 4x4) e `mapa-recuo/gerar_mapa.py` (treino). Eles escrevem o arquivo e reabrem para conferir. Não abra mapas feitos por outras pessoas: para estudar um, o usuário carrega no editor (F10) e manda capturas.
+Para entregar um mapa pronto, use os geradores do projeto como base: `mapa-porto/gerar_porto.py` (TDM 4x4, modelo mais completo), `mapa-templo/gerar_templo.py` e `mapa-vila/gerar_vila.py` (TDM 4x4), `mapa-armazem/gerar_armazem.py` (TDM 4x4) e `mapa-recuo/gerar_mapa.py` (treino). Eles escrevem o arquivo e reabrem para conferir. Não abra mapas feitos por outras pessoas: para estudar um, o usuário carrega no editor (F10) e manda capturas.
 
 Medidas das peças e lições de montagem: [references/pecas.md](references/pecas.md).

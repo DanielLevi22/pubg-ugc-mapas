@@ -1,16 +1,26 @@
 # Guia: criar um mapa TDM novo
 
-Aprendido no Armazém (v1 a v6), no Templo (v1 a v3) e na Vila (com passarela), os dois últimos aprovados pelo usuário em 2026-12-30. Modelos: `mapa-templo/gerar_templo.py` e `mapa-vila/gerar_vila.py`.
+Aprendido no Armazém (v1 a v6), no Templo (v1 a v3), na Vila (com passarela) e no Porto. Templo, Vila e Porto foram aprovados pelo usuário em 2026-12-30. O Porto é o melhor modelo para copiar: saiu certo na primeira versão, com gerador e imagens no mesmo processo.
 
 ## Fluxo que funcionou
 
 1. **Tema e três rotas**: perto, média e longa distância. Cada rota pede um jeito de jogar.
-2. **Protótipo em imagem antes do `.pugc`**, com as malhas reais das peças. Mostre a **altura** no protótipo: a planta vista de cima escondeu que a ponte tinha 2,9 m, e isso custou uma versão.
+2. **Protótipo em imagem antes de entregar o `.pugc`**, com as malhas reais das peças. O jeito que funcionou melhor:
+   1. `baixar.py` sem números traz o catálogo; escolha umas 60 peças do tema por nome, baixe e veja a cor em `icones.py`.
+   2. `corte.py` mostra as portas dos prédios. O do centro precisa de porta nos quatro lados.
+   3. Escreva o gerador na pasta temporária (passo 4) e gere o `.pugc` de rascunho ali.
+   4. Rode `anda.py`, `alto.py` e `valida.py` no rascunho e corrija antes de mostrar.
+   5. `colorida.py` com um `vistas.json` (modelo: `mapa-porto/vistas.json`) faz as vistas e a planta com as rotas. Olhe cada imagem.
+   6. Copie só as imagens para `mapa-NOME/prototipo-*.png`: visão geral, centro por dentro, cada rota na altura dos olhos, o que se vê do ponto alto, e a planta.
+   7. Entregue com a tabela das rotas, as alturas, os testes e a pergunta: monto assim ou muda algo?
+
+   Sem tema definido pelo usuário, escolha um bem diferente dos existentes e diga qual foi. Mostre a **altura** no protótipo: a planta vista de cima escondeu que a ponte tinha 2,9 m, e isso custou uma versão.
 3. **Aprovação do usuário**.
-4. **Gerador**: copie `gerar_templo.py` e troque só o trecho de `# --- chão e muros` até `# --- bases com as mesas`, além de `NOME`, `MX`, `MY`, `LUZES` e o nome do arquivo. O resto (bases, armas, kit, placar, troca de lado, empacotamento) serve igual.
+4. **Gerador**: copie `mapa-porto/gerar_porto.py` e troque só o trecho de `# --- chão e muros` até `# --- bases com as mesas`, além de `NOME`, `MX`, `MY`, `LUZES` e o nome do arquivo. O resto (bases, armas, kit, placar, troca de lado, empacotamento) serve igual.
 5. **Conferências** da seção abaixo, todas, em cada versão.
 6. **Teste no jogo** pelo usuário, com prints. Registre o resultado em `receitas.md`.
 7. Versão nova recebe número. Quando o usuário aprovar, tire o número e apague as antigas a pedido dele.
+8. **Publicar**, só quando o usuário pedir: troque os protótipos por `00-planta.png`, `01-geral.png`..., guarde o `vistas.json`, acrescente o mapa no README (lista, links de 3/5/7, seção com rotas, comando e pasta), confira se não há dado pessoal, commit sem Co-Authored-By e push. Depois apague a pasta temporária.
 
 ## Medidas aprovadas (4x4)
 
@@ -71,13 +81,15 @@ python valida.py PASTA MAPA.pugc GERADOR.py                 # campos, itens e li
 python lado.py   PASTA MAPA.pugc GERADOR.py                 # troca de lado: 30 de 30
 python pisca.py  PASTA MAPA.pugc GERADOR.py                 # textura piscando
 python anda.py   PASTA MAPA.pugc GERADOR.py ponte:0,25,0.57 # caminhos, fuga, visão e linhas de tiro
+python alto.py   PASTA MAPA.pugc GERADOR.py -7.8,7.8,-25.2,-22.8,2.68  # ponto alto: quem sobe, quanto acerta, cobertura embaixo
+python colorida.py PASTA MAPA.pugc GERADOR.py VISTAS.json SAIDA        # imagens coloridas e planta com rotas
 ```
 
 `corte.py PASTA ID [z0 z1 célula]` desenha a planta de uma peça, para achar portas e paredes de um prédio.
 
 Referência da Vila (`mapa-vila/gerar_vila.py`, com passarela a 2,6 m, aprovada pelo usuário): 0 linha saída-saída, visão mediana do chão 12%, 63 e 64 m até o mercado, 73 m até a passarela, 80 m até a feira e 83 m até a avenida. Da passarela se acerta 25% do chão de um lado e 34% do outro, com cobertura a 2,4 m (mediana) e 8,5 m no pior ponto.
 
-Referência do Porto (`mapa-porto/gerar_porto.py`, ainda sem teste no jogo): 0 linha saída-saída, visão mediana do chão 11%, plataforma a 2,68 m com 25 a 28% do chão exposto e cobertura a 1,7 m (mediana) e 6 m no pior ponto.
+Referência do Porto (`mapa-porto/gerar_porto.py`, aprovado pelo usuário): 0 linha saída-saída, visão mediana do chão 11%, plataforma a 2,68 m com 25 a 28% do chão exposto e cobertura a 1,7 m (mediana) e 6 m no pior ponto.
 
 Referência do Templo oficial: nenhum spawn preso, fuga 0, 1 linha de tiro saída-saída em 625, visão mediana do chão perto de 28%, ponte 41%, torre 38%.
 

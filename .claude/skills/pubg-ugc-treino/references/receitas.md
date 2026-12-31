@@ -147,3 +147,4 @@ Formato: `AAAA-MM-DD — o que foi testado — resultado`. Cliente 2612.1.2.7.
 - 2026-12-30 — `templo-v2` no jogo — muradas de 2,5 m foram consideradas altas demais: o usuário quer atirar por cima delas em pé. Usar 1,2 m.
 - 2026-12-30 — `templo-v3`, hoje `templo-*rodadas.pugc` — aprovado pelo usuário e tornado oficial. Medidas, regras e pendências em [mapa-tdm.md](mapa-tdm.md).
 - 2026-12-30 — `vila-*rodadas.pugc` — aprovado pelo usuário, com passarela a 2,6 m e pilhas de caixas de 2,5 m como cobertura embaixo.
+- 2026-12-30 — `porto-*rodadas.pugc` no jogo — testado e aprovado pelo usuário ("ta otimo"), na primeira versão. Não detalhou escadas, desempenho nem munição.
