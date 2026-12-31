@@ -30,7 +30,9 @@ acoes = collections.Counter(k[0] for k, v in L.items() for _ in v)
 assert max(acoes.values()) <= 100, acoes.most_common(3)
 on = {n: p["activationRoundPhase"] != "None" for n, p in P.items()}
 vivos, tim, T, pontos = {}, {}, 0, 0  # vivos[bot] = peças de roupa; T em décimos de segundo
-nasceu = {}
+nasceu, andar, seguidos = {}, None, {}
+MODOS = g.JEITOS + ("VARIADO",) * bool(getattr(g, "VARIA", None))
+pontos_usados = collections.defaultdict(set)  # (modo, bot) -> teletransportes de saída usados
 lugar, saltos = {}, collections.Counter()
 juntos = collections.defaultdict(collections.Counter)  # posto -> quantos bots à mostra ao mesmo tempo, modo PEEK e TODOS
 vel, sai, voltas, foras = 3, {}, collections.defaultdict(set), collections.defaultdict(set)  # tempos do vaivém medidos por velocidade
@@ -45,7 +47,7 @@ def dispara(n, ev):
 
 
 def agir(d, a):
-    global pontos
+    global pontos, andar
     if a in ("ActivateDevice", "DeactivateDevice"):
         on[d] = a == "ActivateDevice"
         return
@@ -61,6 +63,7 @@ def agir(d, a):
         vivos[d] = []
         nasceu[d] = T
         lugar[d] = "DENTRO"
+        seguidos.pop(d, None)
         sai.clear()
         dispara(d, "TriggerDummySpawn")
     elif a == "Trigger":
@@ -74,8 +77,9 @@ def agir(d, a):
             del vivos[b]
             morreu(P[b]["teamId"], ("bSendOnDeathByEnemy",))
     elif a == "TeleportToTarget":
+        acertou = [b for b in vivos if P[b]["teamId"] == p["teleportTargetInfo"]["teamId"]]
         for b in vivos:
-            if P[b]["teamId"] == p["teleportTargetInfo"]["teamId"]:
+            if b in acertou:
                 assert b.replace("BOT_PEEK", "TELE") == d.split("_FORA_")[0].split("_DENTRO_")[0], ("puxou bot de outro posto", b, d)
                 saltos["FORA" if "_FORA_" in d else "DENTRO"] += 1
                 onde = "FORA" if "_FORA_" in d else "DENTRO"
@@ -87,6 +91,16 @@ def agir(d, a):
                     elif (b, vel) in sai:
                         foras[vel].add(T - sai[b, vel])
                 lugar[b] = onde
+                ponto = d.rsplit("_", 1)[1]
+                if ponto.isdigit():
+                    assert seguidos.get(b) != ponto, ("repetiu o ponto", b, ponto)
+                    seguidos[b] = ponto
+                if onde == "FORA" and T - max(nasceu.values()) > 12:
+                    pontos_usados[modo, b].add(d.split("_FORA_")[1])
+        if acertou:
+            dispara(d, "TriggerTeleport")
+    elif a == "SetSpeedScale":
+        andar = P[d]["speedScalePercent"]
     elif a == "ResetPointEvent":
         pontos = 0
     elif a == "ChangePointEvent":
@@ -134,26 +148,26 @@ for _ in range(500):
         kit = set() if o == "SEM" else {x for x in kit if x[:3] != o[:3]} | {o}
         passa(2)
     if random.random() < .3:
-        vel = random.randint(1, 5)
+        vel = random.randint(1, max(g.VELOCIDADES))
         sai.clear()
         dispara(f"{random.choice(list(g.POSTOS))}_VEL_{vel}", "OnDamaged")
     assert {n[-1] for n in P if n.startswith("VERDE_") and "_VEL_" in n and on[n]} == {str(vel)}
-    luz = {n[9:] for n in P if n.startswith("VERDE_") and on[n] and n[9:] not in ("UM", "TODOS", *g.JEITOS) and "_VEL_" not in n}
+    luz = {n[9:] for n in P if n.startswith("VERDE_") and on[n] and n[9:] not in ("UM", "TODOS", *MODOS) and "_VEL_" not in n}
     assert luz == (kit or {"SEM"}), (luz, kit)
     if random.random() < .3:  # troca o modo antes, com bots do giro anterior ainda vivos
-        modo = random.choice(g.JEITOS)
+        modo = random.choice(MODOS)
         dispara(f"{q}_{modo}", "OnDamaged")
         passa(random.randint(0, 5))
     m = random.choice(["UM", "TODOS", "TODOS", "LIMPAR"])
     dispara(f"{q}_{m}", "OnDamaged")
     passa(random.randint(0, 5))
     if random.random() < .3:  # e no meio da função, às vezes antes de os bots nascerem
-        modo = random.choice(g.JEITOS)
+        modo = random.choice(MODOS)
         dispara(f"{random.choice(list(g.POSTOS))}_{modo}", "OnDamaged")
     passa(6)
-    assert {n[-len(modo):] == modo for n in P if n.startswith("VERDE_") and on[n] and n[9:] in g.JEITOS} == {True}
+    assert {n[9:] for n in P if n.startswith("VERDE_") and on[n] and n[9:] in MODOS} == {modo}
     certo = {"UM": 1, "TODOS": len(g.DOPOSTO[q]), "LIMPAR": 0}[m]
-    assert len(vivos) == certo and all(b.startswith(f"{q}_BOT_{modo}_") for b in vivos), (m, q, modo, vivos)
+    assert len(vivos) == certo and all(b.startswith(f"{q}_BOT_{modo.replace('VARIADO', 'PEEK')}_") for b in vivos), (m, q, modo, vivos)
     for b, v in vivos.items():
         assert set(v) == kit and len(v) == len(kit), (b, v, kit)
     n = 0
@@ -163,9 +177,13 @@ for _ in range(500):
             n += 1
         passa(random.randint(0, 2))
     assert pontos == n
+    assert not getattr(g, "ANDAR", None) or andar == g.ANDAR[vel], (andar, vel)
     passa(6)
     assert len(vivos) == certo, (m, q, len(vivos), certo)
     feitos[m] += 1
+for (m, b), usados in pontos_usados.items():  # no PEEK, sempre o mesmo ponto; no VARIADO, só os três do sorteio
+    varia = m == "VARIADO" and (b[:2], int(b.rsplit("_", 1)[1])) in g.VARIA
+    assert usados == ({"1", "2", "3", "4"} if varia else {"ETIQUETA", "NUMERO"}) or not varia and usados < {"ETIQUETA", "NUMERO"}, (m, b, usados)
 print("simulação ok", dict(feitos), "| teletransportes:", dict(saltos), "| mais ações:", acoes.most_common(2))
 for p in sorted(juntos):
     print(f"{p}: bots à mostra ao mesmo tempo (quantos: % do tempo):", {k: round(100 * v / sum(juntos[p].values())) for k, v in sorted(juntos[p].items())})

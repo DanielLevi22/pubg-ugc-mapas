@@ -117,7 +117,8 @@ Funciona em primeira (FPP) e terceira pessoa (TPP). Os bots não atiram: eles sa
 |---|---|
 | 1 BOT / TODOS | Um bot em lugar sorteado, ou um em cada lugar. Quem morre volta sozinho |
 | PARADO / PEEK / ANDANDO | O que os bots fazem |
-| VELOCIDADE 1 a 5 | Ritmo do modo PEEK, do mais lento ao mais rápido |
+| PEEK VARIADO | Atrás de cobertura baixa, o bot volta sempre em um ponto diferente, sem repetir. No resto, igual ao PEEK |
+| VEL 1 a 7 | Velocidade dos bots nos modos PEEK, PEEK VARIADO e ANDANDO |
 | CAPA e COLETE 1 a 3, SEM | Proteção dos bots |
 | LIMPAR | Tira os bots e zera o placar |
 

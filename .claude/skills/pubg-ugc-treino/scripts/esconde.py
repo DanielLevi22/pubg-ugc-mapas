@@ -45,6 +45,9 @@ for p,l in olhos.items():  # modo PEEK: as duas pontas do vaivém (dentro/fora);
     for n,*o in l:
         if hasattr(g,'MODOS') and 'escondido' not in n:
             print(p,n,'| vaivém, dentro/fora:',' '.join('/'.join(str(round(100*sum(livre(o,(u[0],u[1]+a,u[2]+z)) for a,z in CORPO)/len(CORPO))) for u in m_['PEEK']) for b,m_ in zip(g.BOTS,g.MODOS) if b[0]==p))
+for (p,n),(_,passos) in getattr(g,'VARIA',{}).items():  # modo VARIADO: cada ponto do sorteio, visto de cada posição de saída
+    b=[b for b in g.BOTS if b[0]==p][n-1]
+    print(p,n,'| variado:',{d:[round(100*sum(livre(o,(b[1],b[2]+d+a,b[3]+z)) for a,z in CORPO)/len(CORPO)) for m,*o in olhos[p] if 'scondido' not in m and 'agachado' not in m] for d in passos})
 for q,x,y,pz in [(q,x+u,y+v,b) for q,x,y,b,d in B5 for u,v in ([(0,0),d] if d else [(0,0)])]:
     r=.35;b=sum(1 for cx,tr in T for t in tr if min(p[0] for p in t)<x+r and max(p[0] for p in t)>x-r and min(p[1] for p in t)<y+r and max(p[1] for p in t)>y-r and max(p[2] for p in t)>pz+.1 and min(p[2] for p in t)<pz+1.8)
     if b: print('ENCOSTA',q,x,y,b)

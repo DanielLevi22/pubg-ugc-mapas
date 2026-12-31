@@ -132,7 +132,7 @@ def item(nome, quantidade=1):
 LINHA = -22.0
 POSTOS = {"P1": -23, "P2": -13, "P3": 0, "P4": 13, "P5": 23}  # centro de cada raia (10 m de largura; a do P3 tem 16)
 AREAS = []  # (posto, "curta"|"funda", x0, x1, y0, y1)
-BOTS = []  # (posto, x, y, z do piso, (dx, dy) até o esconderijo ). x, y = onde ele se mostra
+BOTS = []  # (posto, x, y, z do piso, (dx, dy) até o esconderijo). x, y = onde ele se mostra
 MODOS = []  # um por bot, na mesma ordem: {"PARADO": ponto, "PEEK": (dentro, fora), "ANDANDO": (ponta, ponta)}
 LUGARES = []  # (posto, x0, x1, y0, y1): onde o jogador fica, marcado em verde
 
@@ -152,12 +152,8 @@ for i in range(11):
         peca(12017, x, -MY - 0.15 + 5.12 * (i + 0.5), 90, 0, (5.12 / 3.97, 1, 2), centro=(0, 0.14))
 
 
-FUNDO = {}  # posto -> x da parede de tijolo
-
-
 def fundo(x, c):
     """Parede de tijolo de 10 m atrás dos alvos: mostra onde os tiros bateram."""
-    FUNDO[next(p for p, m in POSTOS.items() if m == c)] = x
     for y in (c - 2.5, c + 2.5):
         peca(12059, x, y, 90, 3, centro=(2.49, 0.19))
 
@@ -167,7 +163,7 @@ ALTURA = {16003: (-0.17, 1.22), 16023: (0, 0.92), 16103: (0, 1), 16104: (0, 1), 
 
 
 def alvo_em(posto, dist, y, oid, graus=90, z=0.0, escala=(1, 1, 1), centro=(0, 0), anda=None):
-    """Cobertura baixa com um bot atrás. No PEEK ele some para trás da parede do fundo e volta no mesmo lugar: de quem atira, parece
+    """Cobertura baixa com um bot atrás. No PEEK ele some para longe, atrás da parede do fundo, e volta no mesmo lugar: de quem atira, parece
     que agachou e levantou (não há como agachar um bot depois de nascido). anda = (y inicial, y final, recuo) do modo ANDANDO, no eixo do posto."""
     c = POSTOS[posto]
     if oid in ALTURA:  # todas com 1,4 m: de um bot em pé aparecem só cabeça e ombros
@@ -176,7 +172,9 @@ def alvo_em(posto, dist, y, oid, graus=90, z=0.0, escala=(1, 1, 1), centro=(0, 0
         z, escala = (-base * ez if base < -0.5 else 0), (*escala[:2], ez)
     peca(oid, LINHA + dist, c + y, graus, z, escala, centro)
     x = LINHA + dist + (1.8 if oid == 16107 else 1.4)  # sem encostar na cobertura
-    some = FUNDO[posto] + 1
+    # O esconderijo fica no fim do terreno. Salto curto o jogo suaviza (o bot desliza até o ponto): com 3 m e um ponto diferente a
+    # cada volta, ele vinha em diagonal e parecia andar (usuário, 2026-12-31). Salto longo troca de lugar de uma vez.
+    some = MX - 1.5
     BOTS.append((posto, x, c + y, 0, (some - x, 0)))
     y0, y1, recuo = anda or ((1, 4.3, 0) if y > 0 else (-4.3, -1, 0))
     MODOS.append({"PARADO": (x, c + y, 0), "PEEK": ((some, c + y, 0), (x, c + y, 0)),
@@ -361,7 +359,8 @@ LETRAS = {"A": [(BL, TL), (BR, TR), (TL, TR), (ML, MR)], "C": [(TL, BL), (TL, TR
           "U": [(BL, TL), (BR, TR), (BL, BR)], "V": [(TL, BC), (TR, BC)], "Y": [(TL, MC), (TR, MC), (MC, BC)],
           "Z": [(TL, TR), (TR, BL), (BL, BR)], "1": [(BR, TR), (TR, (0, 1.1))], "2": [(TL, TR), (TR, MR), (ML, MR), (ML, BL), (BL, BR)],
           "3": [(TL, TR), (ML, MR), (BL, BR), (TR, BR)], "4": [(TL, ML), (ML, MR), (TR, BR)],
-          "5": [(TL, TR), (TL, ML), (ML, MR), (MR, BR), (BL, BR)], " ": []}
+          "5": [(TL, TR), (TL, ML), (ML, MR), (MR, BR), (BL, BR)], "6": [(TL, TR), (TL, BL), (ML, MR), (MR, BR), (BL, BR)],
+          "7": [(TL, TR), (TR, (.3, 0))], " ": []}
 PLACAS = []  # (nome, x, y, z): pé de cada alvo de atirar
 
 
@@ -411,20 +410,22 @@ def atirar(nome, texto, y, z):
 
 TITULOS = {"P1": "P1 DIREITA", "P2": "P2 ESQUERDA", "P3": "P3 SALA", "P4": "P4 MURO", "P5": "P5 CARRO"}
 FACE = LINHA - 0.3  # face do painel, no alto da cobertura, virada para quem treina
-LIN = [3.6 + 1.2 * i for i in range(9)]  # meio de cada linha, de baixo para cima
-painel(LINHA - 0.1, -MY, MY, 2.95, 13.8)
+LIN = [3.6 + 1.2 * i for i in range(10)]  # meio de cada linha, de baixo para cima
+painel(LINHA - 0.1, -MY, MY, 2.95, 15)
 for y in (-18, -8, 8, 18):  # faixa clara entre um posto e outro
-    placa(FACE - 0.25, FACE + 0.3, y - 0.05, y + 0.05, 3.02, 13.7)
+    placa(FACE - 0.25, FACE + 0.3, y - 0.05, y + 0.05, 3.02, 14.9)
 for posto, c in POSTOS.items():
-    escrever(TITULOS[posto], FACE, c - 4.7, LIN[8] - 0.48, 0.95)
-    atirar(posto + "_UM", "1 BOT", c - 4.8, LIN[7])
-    atirar(posto + "_TODOS", "TODOS", c + 0.25, LIN[7])
-    atirar(posto + "_PARADO", "PARADO", c - 4.8, LIN[6])
-    atirar(posto + "_PEEK", "PEEK", c + 1, LIN[6])
+    escrever(TITULOS[posto], FACE, c - 4.7, LIN[9] - 0.48, 0.95)
+    atirar(posto + "_UM", "1 BOT", c - 4.8, LIN[8])
+    atirar(posto + "_TODOS", "TODOS", c + 0.25, LIN[8])
+    atirar(posto + "_PARADO", "PARADO", c - 4.8, LIN[7])
+    atirar(posto + "_PEEK", "PEEK", c + 1, LIN[7])
+    atirar(posto + "_VARIADO", "PEEK VARIADO", c - 4.8, LIN[6])
     atirar(posto + "_ANDANDO", "ANDANDO", c - 4.8, LIN[5])
-    escrever("VELOCIDADE", FACE, c - 4.7, LIN[4] - 0.45, 0.9)  # do vaivém do PEEK
-    for v in range(1, 6):
-        atirar(f"{posto}_VEL_{v}", str(v), c - 4.8 + 1.9 * (v - 1), LIN[3])
+    escrever("VEL", FACE, c - 4.7, LIN[4] - 0.45, 0.9)  # vale para PEEK, PEEK VARIADO e ANDANDO
+    for v in range(1, 8):
+        # 1 a 3 ao lado do nome, 4 a 7 embaixo, nas mesmas colunas
+        atirar(f"{posto}_VEL_{v}", str(v), c - 0.4 + 1.8 * (v - 1 if v < 4 else v - 5), LIN[4 if v < 4 else 3])
     for tipo, texto, linha_, inicio in (("CAPA", "CAPA", LIN[2], 4.4), ("COLETE", "COLETE", LIN[1], 4.4)):
         escrever(texto, FACE, c - 4.7, linha_ - 0.45, 0.9)
         for n in (1, 2, 3):
@@ -597,10 +598,9 @@ for g in range(0, len(ITENS), 90):
     for n in ITENS[g:g + 90]:
         ligar(nome, "TriggerTime", n, "ActionSpawnItem")
 
-for nome, x, y, z in PLACAS:  # placa vermelha (#6 só de enfeite) e, na frente dela, a bola que recebe o tiro
-    dispositivo("COR_" + nome, 6, x - 0.06, y, z, applyTarget=alvo("SelectedParty", 1), checkInterval=3600,
-                boxExtent={"x": 5, "y": 40, "z": 40}, cubeExtent=50, sphereRadius=50, triggerType="OnEnter",
-                visualizeColor="Red", volumeShape="Box")
+for nome, x, y, z in PLACAS:  # placa vermelha e, na frente dela, a bola que recebe o tiro
+    # barreira 16103 achatada: um #6 vermelho faria o mesmo, mas são 100 dispositivos (o limite é 1000)
+    peca(16103, x - 0.05, y, 90, z - 0.4, (0.8 / 1.88, 0.14, 0.8), centro=(0.94, 0))
     dispositivo(nome, 19, x - 0.16, y, z, escala=(12, 12, 12), allowDamageTargetInfo=alvo("AllPlayers"),
                 allowDamageTypes=["Damage_Gun"], bTakePointDamage=True, bTakeRadialDamage=False, maxDamageAmount=1000000,
                 maxDamageCount=1000000, meshName=BOLA)
@@ -712,12 +712,14 @@ def caminho(nome, equipe, a, b):
 JEITOS = ("PARADO", "PEEK", "ANDANDO")
 
 # PEEK por teletransporte (#13), aprovado pelo usuário no P1 em 2026-12-31: bot parado e sempre de frente. É o mesmo bot, então o
-# dano vai somando. O ritmo vem de um relógio por velocidade (botões 1 a 5), que roda desde o início da partida; só os #13 do
+# dano vai somando. O ritmo vem de um relógio por velocidade (botões 1 a 7), que roda desde o início da partida; só os #13 do
 # lugar em uso ficam ligados. Quem sai junto com quem está em RITMO.
 # O #10 não conta menos de 1 s: cada SAI já dispara os tempos do próximo SAI (uma volta) e do VOLTA seguinte (uma volta + fora),
 # em dois pares que se revezam. A velocidade 5 tem volta de 0,7 s: são duas correntes de 1,4 s, a segunda meia volta depois.
 # ZERA_* desliga os #13 1 s depois de qualquer botão de função ou de modo, para não puxar para cá o bot de outro posto.
-VELOCIDADES = {1: (2.2, 0.9), 2: (1.7, 0.7), 3: (1.3, 0.55), 4: (1.0, 0.45), 5: (0.7, 0.3)}  # (volta inteira, fora), em segundos
+VELOCIDADES = {1: (2.2, 0.9), 2: (1.7, 0.7), 3: (1.3, 0.55), 4: (1.0, 0.45), 5: (0.7, 0.3), 6: (0.5, 0.2),
+               7: (0.4, 0.2)}  # (volta inteira, fora), em segundos
+CORRENTES = {v: math.ceil(1 / volta) for v, (volta, _) in VELOCIDADES.items()}  # nenhuma corrente pode dar a volta em menos de 1 s
 ZERAS = ("ZERA_1", "ZERA_2")  # dois, por causa do limite de 100 ações
 for i, z in enumerate(ZERAS):
     cronometro(z, 3 + 0.2 * i)
@@ -736,7 +738,7 @@ PUXA = {"I": ("SAI", (0, 1), "VOLTA", (0, 1)), "P": ("VOLTA", (0, 1), "SAI", (0,
         "C": ("VOLTA", (0,), "SAI", (1,)), "B": ("SAI", (1,), "VOLTA", (1,)), "D": ("VOLTA", (1,), "SAI", (0,))}
 RELOGIO = {}  # (velocidade, corrente, "SAI" ou "VOLTA", par) -> nome
 for v, (volta, fora) in VELOCIDADES.items():
-    correntes = 1 if volta >= 1 else 2
+    correntes = CORRENTES[v]
     for c in range(correntes):
         for k in (1, 2):
             for onde, seg in (("SAI", volta * correntes), ("VOLTA", volta * correntes + fora)):
@@ -745,10 +747,28 @@ for v, (volta, fora) in VELOCIDADES.items():
         for k in (1, 2):
             for onde in ("SAI", "VOLTA"):
                 ligar(RELOGIO[v, c, "SAI", 3 - k], "TriggerTime", RELOGIO[v, c, onde, k], "StartTimer")
-cronometro("RELOGIO_ATRASO", 0.2, round(3 * VELOCIDADES[5][0], 2))
-for onde in ("SAI", "VOLTA"):
-    ligar("RELOGIO_ATRASO", "TriggerTime", RELOGIO[5, 1, onde, 1], "StartTimer")
+ATRASOS = {}  # (velocidade, corrente) -> #10 que dá a partida nela, uma fração de volta depois da primeira
+for v, m in CORRENTES.items():
+    for c in range(1, m):
+        nome = ATRASOS[v, c] = "RELOGIO_ATRASO" + (f"_{v}_{c + 1}" if v > 5 else "")
+        cronometro(nome, 0.2 if v == 5 else -v / 5 - c / 10, round((c + m) * VELOCIDADES[v][0], 2))
+        for onde in ("SAI", "VOLTA"):
+            # com número ímpar de correntes, começa no par 2: ela parte uma volta depois da primeira e sairia do rodízio
+            ligar(nome, "TriggerTime", RELOGIO[v, c, onde, 1 + m % 2], "StartTimer")
+# A velocidade vale também para o ANDANDO (pedido do usuário, 2026-12-31): o relógio em uso repassa a velocidade dele a todos os bots, que
+# têm em comum a etiqueta BOTS. 200% é o máximo do #20; a 3 é o andar normal. No PEEK não muda nada, porque o bot não anda.
+ANDAR = {1: 50, 2: 75, 3: 100, 4: 125, 5: 150, 6: 175, 7: 200}
+for n in VAGAS:
+    dispositivo(f"TURMA_{n}", 8, TRAS + 2.5, 4.4 + 0.6 * n, 3, tag="BOTS", targetInfo=alvo("SelectedParty", n + 1))
+for v, por_cento in ANDAR.items():
+    dispositivo(f"ANDAR_{v}", 20, TRAS + 2.5, 2 + v / 5, 3, targetInfo={**alvo("HasTagPlayer", 2), "targetPlayerTag": "BOTS"}, speedScalePercent=por_cento,
+                bCanTakeFallDamage=False, bGodMode=False, bHealthBarTextVisible=False, characterScalePercent=100, gravityScalePercent=100,
+                health=100, maxHealth=100, jumpScalePercent=100, soundRangeScalePercent=100)
 for (v, c, onde, k), nome in RELOGIO.items():
+    if onde == "SAI" and c == 0:
+        ligar(nome, "TriggerTime", f"ANDAR_{v}", "SetSpeedScale")
+        for n in VAGAS:
+            ligar(nome, "TriggerTime", f"TURMA_{n}", "ActionAddTag")
     if onde == "SAI":
         for n in VAGAS:
             ligar(nome, "TriggerTime", f"MARCA_{n}", "ActionAddTag")
@@ -756,12 +776,13 @@ for (v, c, onde, k), nome in RELOGIO.items():
 
 def ritmo(origem, gatilho, v):
     """Para todos os relógios e começa só o da velocidade v."""
-    for nome in (*RELOGIO.values(), "RELOGIO_ATRASO"):
+    for nome in (*RELOGIO.values(), *ATRASOS.values()):
         ligar(origem, gatilho, nome, "StopTimer")
     for onde in ("SAI", "VOLTA"):
         ligar(origem, gatilho, RELOGIO[v, 0, onde, 1], "StartTimer")
-    if v == 5:
-        ligar(origem, gatilho, "RELOGIO_ATRASO", "StartTimer")
+    for (w, _), nome in ATRASOS.items():
+        if w == v:
+            ligar(origem, gatilho, nome, "StartTimer")
 
 
 for i in (1, 2):
@@ -774,18 +795,64 @@ for posto in POSTOS:
                 ligar(f"{posto}_VEL_{v}", TIRO, f"VERDE_{o}_VEL_{w}", "ActivateDevice" if w == v else "DeactivateDevice")
 
 
+# PEEK VARIADO: igual ao PEEK, mas atrás de cobertura baixa o bot some e volta em um de quatro pontos sorteados (#22), sempre atrás da
+# própria cobertura. Nunca repete o ponto: o #13 usado se desliga e religa os outros. Se o sorteio cai no desligado, o bot fica escondido
+# mais uma volta, e assim o ritmo também varia (o usuário não quer padrão). (posto, bot) -> (jeito de achar o bot, deslocamentos para o lado, em metros). Os bots são os mesmos do PEEK; TRAVA,
+# ligada só neste modo, troca o ponto do meio pelo sorteio 1 s depois de nascer.
+VARIA = {("P1", 1): ("ETIQUETA", (-0.9, -0.3, 0.3, 0.9)), ("P1", 2): ("ETIQUETA", (-0.5, -0.05, 0.4, 0.85)),
+         ("P2", 1): ("NUMERO", (0, 0.33, 0.67, 1)), ("P2", 2): ("NUMERO", (-0.9, -0.6, -0.3, 0)),
+         ("P4", 1): ("ETIQUETA", (-0.6, -0.2, 0.2, 0.6)), ("P4", 4): ("NUMERO", (-0.6, -0.2, 0.2, 0.6)),
+         ("P5", 1): ("ETIQUETA", (-1, -0.33, 0.33, 1)), ("P5", 2): ("ETIQUETA", (-0.6, -0.1, 0.4, 0.9)), ("P5", 3): ("NUMERO", (-0.8, -0.3, 0.25, 0.75))}
+cronometro("TRAVA", -3, activationRoundPhase="None")
+for i, nome in enumerate(("COM_VARIADO", "SEM_VARIADO")):  # 1 s depois do botão: os botões de modo já estão em 100 ações
+    cronometro(nome, -3.2 - 0.2 * i)
+    acao = "DeactivateDevice" if i else "ActivateDevice"
+    ligar(nome, "TriggerTime", "TRAVA", acao)
+    for o in POSTOS:
+        ligar(nome, "TriggerTime", f"VERDE_{o}_VARIADO", acao)
+
+
+def variado(posto, n, bot, fora, gatilhos):
+    jeito, passos = VARIA[posto, n]
+    sorteio = f"{posto}_VARIA_{n}"
+    dispositivo(sorteio, 22, TRAS + 1.5, 20 + n / 5, 3, activationRoundPhase="None", targetCount=1)
+    ligar("TRAVA", "TriggerTime", sorteio, "ActivateDevice")
+    ligar("ZERA_2", "TriggerTime", sorteio, "DeactivateDevice")
+    ligar(bot, "TriggerDummySpawn", "TRAVA", "StartTimer")
+    for nome in gatilhos:
+        ligar(nome, "TriggerTime", sorteio, "Trigger")
+    quem = {**alvo("HasTagPlayer", n + 1), "targetPlayerTag": f"BOT{n}"} if jeito == "ETIQUETA" else alvo("SelectedPlayer", n + 1)
+    for i, passo in enumerate(passos, 1):
+        tele = f"{posto}_TELE_{n}_FORA_{i}"
+        dispositivo(tele, 13, fora[0], fora[1] + passo, fora[2] + 1, 180, activationRoundPhase="None", teleportTargetInfo=quem, visualizeColor="None")
+        ligar(bot, "TriggerDummySpawn", tele, "ActivateDevice")
+        ligar("ZERA_2", "TriggerTime", tele, "DeactivateDevice")
+        ligar(sorteio, "OnTrigger", tele, "TeleportToTarget")
+    pontos = [f"{posto}_TELE_{n}_FORA_{i}" for i in range(1, len(passos) + 1)]
+    for a in pontos:
+        for b in pontos:
+            ligar(a, "TriggerTeleport", b, "DeactivateDevice" if a == b else "ActivateDevice")
+
+
 def teletransporte(posto, n, bot, dentro, fora):
     for onde, (x, y, z) in (("FORA", fora), ("DENTRO", dentro)):
         for modo, quem in (("ETIQUETA", {**alvo("HasTagPlayer", n + 1), "targetPlayerTag": f"BOT{n}"}),
-                           ("NUMERO", alvo("SelectedPlayer", n + 1))):  # dois jeitos de achar o bot; não se sabe qual funciona
+                           ("NUMERO", alvo("SelectedPlayer", n + 1))):  # dois jeitos de achar o bot
+            if posto == "P3" and modo == "NUMERO":
+                continue  # poupa 26 dispositivos; a etiqueta já moveu bots sozinha no PEEK VARIADO
             tele = f"{posto}_TELE_{n}_{onde}_{modo}"
             dispositivo(tele, 13, x, y, z + 1, 180, activationRoundPhase="None", teleportTargetInfo=quem, visualizeColor="None")
             ligar(bot, "TriggerDummySpawn", tele, "ActivateDevice")
             ligar("ZERA_2" if posto == "P3" else "ZERA_1", "TriggerTime", tele, "DeactivateDevice")
             sinal, vezes = PUXA[RITMO[posto][n - 1]][0 if onde == "FORA" else 2:][:2]
             for (v, c, quando, k), nome in RELOGIO.items():
-                if quando == sinal and (c if VELOCIDADES[v][0] < 1 else k - 1) in vezes:  # volta par ou ímpar
+                if quando == sinal and (c + CORRENTES[v] * (k - 1)) % 2 in vezes:  # volta par ou ímpar
                     ligar(nome, "TriggerTime", tele, "TeleportToTarget")
+            if onde == "FORA" and (posto, n) in VARIA:
+                ligar("TRAVA", "TriggerTime", tele, "DeactivateDevice")
+    if (posto, n) in VARIA:
+        variado(posto, n, bot, fora, [k[0] for k, r in ligacoes.items() if k[1] == "TriggerTime" and k[0].startswith("RELOGIO") and any(
+            q["deviceInstanceId"] == dict(zip(("objectId", "deviceIndex"), chaves[f"{posto}_TELE_{n}_FORA_ETIQUETA"])) for q in r["relationEventId"])])
 
 
 lugares = {q: [m for b, m in zip(BOTS, MODOS) if b[0] == q] for q in POSTOS}
@@ -858,8 +925,11 @@ for posto in POSTOS:
             for jeito in JEITOS:
                 ligar(b, TIRO, f"{posto}_PREPARA_{jeito}", "StartTimer")
             ligar(b, TIRO, f"{posto}_INICIO_{botao_}", "StartTimer")
-    for jeito in JEITOS:  # troca o modo em todos os postos: tira os bots e recomeça a função em uso
-        b = f"{posto}_{jeito}"
+    for modo in JEITOS + ("VARIADO",):  # troca o modo em todos os postos: tira os bots e recomeça a função em uso
+        b, jeito = f"{posto}_{modo}", "PEEK" if modo == "VARIADO" else modo
+        certo, outro = ("COM_VARIADO", "SEM_VARIADO")[::1 if modo == "VARIADO" else -1]
+        ligar(b, TIRO, outro, "StopTimer")
+        ligar(b, TIRO, certo, "StartTimer")
         for z in ZERAS:
             ligar(b, TIRO, z, "StartTimer")
         for n in VAGAS:
@@ -871,7 +941,7 @@ for posto in POSTOS:
                 ligar(b, TIRO, f"{o}_{nome}", "StopTimer")
             for j in JEITOS:
                 for nome in (f"{o}_PREPARA_{j}", f"VERDE_{o}_{j}"):
-                    ligar(b, TIRO, nome, "ActivateDevice" if j == jeito else "DeactivateDevice")
+                    ligar(b, TIRO, nome, "ActivateDevice" if j == (modo if "VERDE" in nome else jeito) else "DeactivateDevice")
             for f in ("UM", "TODOS"):
                 ligar(b, TIRO, f"{o}_RELE_{f}", "StartTimer")
     # o kit é um só para todos os postos, então a luz acende em todos
