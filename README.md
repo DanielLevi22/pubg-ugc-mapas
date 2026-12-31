@@ -1,0 +1,95 @@
+# Mapas UGC para PUBG PC
+
+Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra equipe (TDM) e treino de recuo. Baixe o arquivo, coloque na pasta do jogo e jogue.
+
+![Templo: visão geral](mapa-templo/01-geral-e-templo.png)
+
+> As imagens são prévias em 3D. No jogo, as texturas e a luz são as do próprio PUBG.
+
+## Os mapas
+
+| Mapa | Tipo | Como é | Arquivos |
+|---|---|---|---|
+| **Templo** ⭐ | TDM até 4x4 | Templo coreano com três rotas e um grande palácio fechado no centro | [mapa-templo](mapa-templo) |
+| **Armazém** | TDM até 4x4 | Galpão industrial inspirado no Warehouse do PUBG Mobile | [mapa-armazem](mapa-armazem) |
+| **Recuo** | Treino | Área para controlar o recuo de Beryl, AUG, Mk12 e Dragunov | [mapa-recuo](mapa-recuo) |
+
+## Como jogar
+
+**Você precisa de** PUBG no PC. Quem cria a sala precisa do BATTLEGROUNDS Plus.
+
+1. **Baixe** um arquivo `.pugc`. Para o Templo, escolha pelo número de rodadas: [3](mapa-templo/templo-3rodadas.pugc), [5](mapa-templo/templo-5rodadas.pugc) ou [7](mapa-templo/templo-7rodadas.pugc). Na página do arquivo, use o botão de download.
+2. **Copie** para a pasta `%localappdata%\TslGame\Saved\UGC` (cole esse caminho na barra do Explorador de Arquivos). Se ela não existir, entre uma vez em uma sala UGC.
+3. **Crie a sala** no jogo: Jogar > Partida Personalizada > UGC Alpha > Criar. Em versões recentes pode aparecer "Playgrounds".
+4. **Carregue o mapa** com `F10`.
+5. **Comece** pelo botão Play, no canto inferior direito do editor.
+
+## Regras do TDM
+
+- Vence a rodada quem fizer **40 abates**, ou quem tiver mais em 10 minutos.
+- Você renasce em 3 segundos, sempre na base da sua equipe, com 3 segundos de proteção.
+- As equipes **trocam de base a cada rodada**.
+- Não há fogo amigo nem jogador derrubado: caiu, morreu.
+- Munição sem fim no inventário, mas é preciso recarregar.
+
+**Você nasce com** AUG e Mk12 (mira 6x) já montadas, colete e capacete nível 2, mochila nível 3, 2 kits de primeiros socorros, 1 analgésico, 1 energético, 1 granada e 1 granada de luz.
+
+**Na base** há mesas com armas e acessórios. O botão ao lado da arma entrega ela já montada. Outro botão repõe as mesas.
+
+## Mapa Templo
+
+![Planta com as três rotas](mapa-templo/00-planta.png)
+
+| Rota | O que tem | Boa para |
+|---|---|---|
+| Norte | Corredor coberto e palácio de três salas | Curta distância, granada |
+| Centro | Grande templo com porta nos quatro lados e caixas dentro | Fuzil, disputa do meio |
+| Sul | Jardim, ponte baixa e torres | Longa distância, Mk12 |
+
+Os dois lados são espelhados, para nenhuma equipe ter vantagem. Tambores azuis e vermelhos mostram em que lado do mapa você está.
+
+![Dentro do templo](mapa-templo/02-dentro-do-templo.png)
+
+## Como funciona
+
+Os mapas não foram montados à mão. Cada um é um script em Python que calcula a posição de cada parede, arma, botão e ponto de nascimento e grava o arquivo `.pugc` que o editor abre.
+
+Para gerar de novo, você precisa do Python 3 e do `openssl`, que vem com o [Git para Windows](https://git-scm.com/download/win). Não é preciso instalar mais nada.
+
+```bash
+python mapa-templo/gerar_templo.py 5     # Templo com 5 rodadas
+python mapa-armazem/gerar_armazem.py 7   # Armazém com 7 rodadas
+```
+
+O arquivo sai na mesma pasta do script. Para mudar o mapa, edite o script: as medidas estão em metros e cada trecho tem um comentário.
+
+### Criar um mapa novo
+
+O [guia de mapas TDM](.claude/skills/pubg-ugc-treino/references/mapa-tdm.md) reúne o passo a passo, as medidas que funcionaram e as ligações entre dispositivos. Também há [medidas das peças](.claude/skills/pubg-ugc-treino/references/pecas.md) e [lista de dispositivos do editor](.claude/skills/pubg-ugc-treino/references/dispositivos.md).
+
+As [ferramentas de conferência](.claude/skills/pubg-ugc-treino/scripts) testam o mapa antes de abrir o jogo: se dá para andar em todas as rotas, se alguém consegue fugir, quem enxerga os pontos de nascimento e se alguma textura vai piscar.
+
+## O que tem em cada pasta
+
+```text
+mapa-templo/      mapa Templo: arquivos .pugc, script e imagens
+mapa-armazem/     mapa Armazém
+mapa-recuo/       treino de recuo e ficha de montagem
+.claude/skills/   guia, medidas e ferramentas (também usados pelo Claude Code)
+```
+
+## Problemas comuns
+
+| Problema | O que fazer |
+|---|---|
+| O mapa não aparece na lista | Confira a pasta e abra de novo a tela de carregar |
+| Mesa sem armas | Aperte o botão de repor, na mesa do meio |
+| Mudar as rodadas no jogo não funciona | Use o arquivo de 3, 5 ou 7 rodadas |
+| O mapa parou de abrir depois de uma atualização | O formato pode ter mudado; abra uma issue |
+
+Achou um erro ou tem uma ideia? [Abra uma issue](https://github.com/DanielLevi22/pubg-ugc-mapas/issues), de preferência com um print.
+
+## Créditos e aviso
+
+- Medidas e catálogo de peças consultados em [pugc-editor](https://github.com/PlzDntKilMeh/pugc-editor) e [pugcthreejs](https://github.com/dokerrrrr/pugcthreejs).
+- Projeto de fã, gratuito e sem vínculo com a KRAFTON. PUBG é marca da KRAFTON, Inc. Pela política do jogo, mapas não podem ser vendidos.

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+# mapa recebido pronto, fora do repositório público
+mapa-recuo/4v4 TDM BETA*.pugc
+
+.claude/settings.local.json

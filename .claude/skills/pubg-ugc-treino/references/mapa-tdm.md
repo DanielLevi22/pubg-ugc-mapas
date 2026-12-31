@@ -1,0 +1,80 @@
+# Guia: criar um mapa TDM novo
+
+Aprendido no Armazém (v1 a v6) e no Templo (v1 a v3, aprovado pelo usuário em 2026-12-30). Modelo oficial: `mapa-templo/gerar_templo.py`.
+
+## Fluxo que funcionou
+
+1. **Tema e três rotas**: perto, média e longa distância. Cada rota pede um jeito de jogar.
+2. **Protótipo em imagem antes do `.pugc`**, com as malhas reais das peças. Mostre a **altura** no protótipo: a planta vista de cima escondeu que a ponte tinha 2,9 m, e isso custou uma versão.
+3. **Aprovação do usuário**.
+4. **Gerador**: copie `gerar_templo.py` e troque só o trecho de `# --- chão e muros` até `# --- bases com as mesas`, além de `NOME`, `MX`, `MY`, `LUZES` e o nome do arquivo. O resto (bases, armas, kit, placar, troca de lado, empacotamento) serve igual.
+5. **Conferências** da seção abaixo, todas, em cada versão.
+6. **Teste no jogo** pelo usuário, com prints. Registre o resultado em `receitas.md`.
+7. Versão nova recebe número. Quando o usuário aprovar, tire o número e apague as antigas a pedido dele.
+
+## Medidas aprovadas (4x4)
+
+| Item | Valor | Por quê |
+|---|---|---|
+| Área | cerca de 109 x 76 m | |
+| Base até o centro | 58 a 66 m andando | 45 a 51 m ficou apertado; 65 a 71 m, longe demais |
+| Muro de cobertura | 1,2 m | atira por cima em pé, esconde agachado; 2,5 m foi reprovado |
+| Piso elevado | até 0,6 m | 2,9 m (ponte) e 4 m (pavilhão) foram reprovados: quem sobe vê tudo |
+| Muro externo | 4,7 m; 6,5 m atrás das bases | ninguém escala nem pelo teto da base |
+| Biombo na porta da base | 3 m | impede tiro em quem renasce |
+
+## Desenho que melhora o jogo
+
+- **Espelhe em x** (`esp`): as duas equipes têm o mesmo caminho e a mesma cobertura.
+- **Prédio fechado no centro**, com porta nos quatro lados: tapa a visão de base a base e cria luta de perto. Dentro, caixas de 1,2 m e **um bloqueio de 3 m no meio**, porque portas alinhadas viram linha de tiro entre as bases.
+- Muros baixos não tapam a visão. Quem tapa são os prédios, então distribua-os pelo mapa.
+- Baixar uma construção grande também abre linhas de visão. Meça de novo depois de cada mudança de altura.
+- Cor identifica o **lado do mapa**, não a equipe, porque as bases trocam a cada rodada.
+- O editor não pinta peças. Escolha pela cor real do ícone oficial (`icones.py`).
+- Baixe um prédio enterrando o alicerce (z menor) em vez de achatar a escala z, que encolhe portas e colunas.
+
+## Regras padrão do usuário
+
+- 2 equipes, 4x4, 40 abates, 600 s, renasce em 3 s com 3 s de proteção, sem derrubado e sem fogo amigo, caixa de loot por 30 s.
+- Arquivos separados de 3, 5 e 7 rodadas. O usuário relatou que mudar as rodadas pelo jogo não funciona.
+- Cada equipe renasce só na própria base, e as bases trocam a cada rodada.
+- Kit: AUG (red dot) e Mk12 (mira 6x) montadas, 2 primeiros socorros, 1 analgésico, 1 energético, 1 granada, 1 flash, mochila 3, colete 2 e capacete 2. Sem kit médico.
+- Mesas com todas as armas e acessórios; sem cura, colete 3 ou capacete 3. Botão ao lado entrega a arma montada (compensador, pente estendido rápido, punho vertical, coronha onde couber).
+- Sem M249 no centro. Munição sem fim, mas o pente esvazia e recarrega.
+
+## Circuitos
+
+| Função | Ligação |
+|---|---|
+| Kit ao renascer | #2 `TriggerPlayerSpawnInDevice` → #12 `ActionProvideItem` (`AllClear`, ActivatingPlayer) |
+| Placar | #3 `TriggerEvent` → #1 `ChangePointEvent` |
+| Itens nas mesas | #9 início da rodada e #2 → #10 `StartTimer` → #11 `ActionSpawnItem`. Só ativar o #11 não coloca o item. Até 100 ações por dispositivo: um #10 por grupo de 90 |
+| Repor as mesas | #18 botão → outro #10 → #11 |
+| Arma montada | #18 `OnFinishInteract` → #12 com `PreserveInventory`; o #11 só entrega arma sem acessório |
+| Troca de lado | #9 com `SpecificRound` ativa e desativa os #2 `NORMAL` e `TROCA` e zera os pontos |
+| Munição | `bInfiniteAmmo` falso, `bReloadWithoutAnyAmmo` verdadeiro |
+
+## Conferências
+
+As ferramentas ficam em `../scripts`. Use uma pasta temporária para os dados e apague no fim.
+
+```bash
+cd .claude/skills/pubg-ugc-treino/scripts
+python baixar.py PASTA 10439 12073 ...                      # catálogo, malhas e ícones das peças usadas
+python icones.py PASTA folha.png 10439 12073 ...            # escolher peça pela cor real
+python vista.py  PASTA MAPA.pugc GERADOR.py planta.png planta -33,19,3.2,0,1,4
+python valida.py PASTA MAPA.pugc GERADOR.py                 # campos, itens e ligações: erros []
+python lado.py   PASTA MAPA.pugc GERADOR.py                 # troca de lado: 30 de 30
+python pisca.py  PASTA MAPA.pugc GERADOR.py                 # textura piscando
+python anda.py   PASTA MAPA.pugc GERADOR.py ponte:0,25,0.57 # caminhos, fuga, visão e linhas de tiro
+```
+
+Referência do Templo oficial: nenhum spawn preso, fuga 0, 1 linha de tiro saída-saída em 625, visão mediana do chão perto de 28%, ponte 41%, torre 38%.
+
+As vistas mostram forma e posição, não textura nem luz do jogo. Só o teste no jogo confirma colisão, iluminação e munição.
+
+## Ainda a confirmar no jogo
+
+- Pente esvazia e recarrega sem bala no inventário.
+- Mesas cheias e lado trocado na segunda rodada.
+- Força das luzes #33 (`intensity` 5000, alcance de 8 a 12 m).
