@@ -7,8 +7,9 @@ Modelo comentado pelo uso: mapa-porto/vistas.json. Campos do JSON:
   predios  {id: {parede, telhado, z}}         pinta o corpo do prédio; acima de z, as faces deitadas são telhado
                                               ("tudo": true pinta de telhado tudo que passa de z)
   pessoas  [[x, y, z do piso, "azul"|"vermelho"]]   bonecos de 1,8 m para dar escala
+  caixas   [[x0, x1, y0, y1, z0, z1, [r,g,b]]]   caixas só da imagem (áreas de acionamento, armas)
   imagens  {nome: [[título, olho, alvo, campo de visão, "limpa"?]]}   "limpa" = sem bonecos nem árvores
-  planta   {nome, esconder: [ids], rotas: [{cor, pontos}], rotulos: [[x, y, [linhas], cor, tamanho?]]}
+  planta   {nome, centro e meia: enquadramento de mapa não centralizado, esconder: [ids], gente: true mostra bonecos e caixas, rotas: [{cor, pontos}], rotulos: [[x, y, [linhas], cor, tamanho?]]}
            cada rota é desenhada para as duas equipes (espelhada em x); pontos em metros
 Peça sem cor sai cinza e é avisada na tela.
 """
@@ -96,8 +97,18 @@ for it in itens:
         limpa.append(dict(k=k, m=it["m"], c=J["cores"].get(k, [.7, .7, .7]), id=k))
 if faltam:
     print("sem cor no JSON (saem cinza):", *sorted(faltam))
-gente = [dict(k="16042", m=[.28, 0, 0, 0, 0, .2, 0, 0, 0, 0, 1, 0, x, y, z, 1], c=[.1, .35, 1] if q == "azul" else [1, .15, .1], id="gente")
-         for x, y, z, q in J["pessoas"]]
+
+
+def caixa(x0, x1, y0, y1, z0, z1, cor):
+    """Caixa só da imagem (bonecos, áreas de acionamento); usa o cubo 16042, de 1,75 m."""
+    return dict(k="16042", m=[(x1-x0)/1.75, 0, 0, 0, 0, (y1-y0)/1.75, 0, 0, 0, 0, (z1-z0)/1.75, 0, (x0+x1)/2, (y0+y1)/2, z0, 1], c=cor, id="gente")
+
+
+gente = [caixa(*c) for c in J.get("caixas", [])]
+for x, y, z, q in J["pessoas"]:
+    cor = [.1, .35, 1] if q == "azul" else [1, .15, .1]
+    for r, l, z0, z1, c in ((.11, .17, 0, .85, [.2, .2, .24]), (.14, .25, .85, 1.48, cor), (.11, .1, 1.52, 1.8, [.88, .68, .52])):
+        gente.append(caixa(x-r, x+r, y-l, y+l, z+z0, z+z1, c))
 semfolha = [i for i in limpa if i["id"] not in ARVORES]
 os.makedirs(saida, exist_ok=True)
 
@@ -116,12 +127,13 @@ for nome, vistas in J["imagens"].items():
 P = J.get("planta")
 if P and (not nomes or P["nome"] in nomes):
     W, A = 1600, 1130
-    K = A / 2 / (g.MY + 4)  # pixels por metro
+    CX, MEIA = P.get("centro", 0), P.get("meia", g.MY + 4)  # meio da imagem em x e meia altura, em metros
+    K = A / 2 / MEIA  # pixels por metro
     fora = ARVORES | set(P.get("esconder", []))
     t = pasta(P["nome"])
-    render(M, [dict(t="", eye=[0, 0, 150], tgt=[0, 0, 0], orto=g.MY + 4, up=[0, -1, 0], itens=[i for i in limpa if i["id"] not in fora])],
+    render(M, [dict(t="", eye=[CX, 0, 150], tgt=[CX, 0, 0], orto=MEIA, up=[0, -1, 0], itens=[i for i in limpa + (gente if P.get("gente") else []) if i["id"] not in fora])],
            W, A, 1, t + "/fundo.png", t)
-    X, Y, svg, setas = (lambda x: W/2 + x*K), (lambda y: A/2 + y*K), "", ""
+    X, Y, svg, setas = (lambda x: W/2 + (x-CX)*K), (lambda y: A/2 + y*K), "", ""
     for n, r in enumerate(P["rotas"]):
         setas += (f'<marker id="s{n}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto">'
                   f'<path d="M0,0L10,5L0,10z" fill="{r["cor"]}"/></marker>')

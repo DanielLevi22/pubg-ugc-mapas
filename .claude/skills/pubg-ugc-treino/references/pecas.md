@@ -16,6 +16,7 @@ Metros, em relação ao pivô: X / Y / Z. Medido nas malhas em 2026-12-30; a col
 | 16059 | container com porta aberta em +X | -3,1..4,1 | ±1,3 | 0..2,7 |
 | 16061 | container sem a ponta +X | -3,1..3,15 | ±1,3 | 0..2,7 |
 | 16014 | caixa de madeira | -1,4..1,1 | ±0,7 | 0..1,5 |
+| 16200 | cubo de concreto claro, pivô no centro; reduzido, some a poucos metros | ±0,5 | ±0,5 | -0,5..0,5 |
 | 16034 / 16036 | tambores, grupo grande / pequeno | -1,1..4,1 / -0,4..1,9 | ±1,9 / ±1,1 | 0..2,3 / 0..1,1 |
 | 16008 | pilha de toras | -3,4..3 | ±6,6 | 0..2,9 |
 | 16169 | pilha de tábuas | ±0,9 | -3,3..3,7 | 0..1,1 |

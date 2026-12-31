@@ -17,7 +17,7 @@ O Claude projeta e diagnostica; o usuário monta (ou carrega o `.pugc` gerado) e
 - [references/centro-treino.md](references/centro-treino.md): **comece aqui para um mapa de treino**: estações, andamento, técnicas de peek, limites e provas pendentes.
 - [references/peeks.md](references/peeks.md): peeks do NIXZYEE com teclas, tempos medidos e configurações.
 - `docs/`, na raiz do projeto: guias para jogadores e plano do site. O que servir a quem quer aprender vai para lá, em linguagem simples; aqui ficam as notas de construção.
-- `scripts/`: baixar dados, desenhar e conferir um mapa gerado. A lista de comandos está em `mapa-tdm.md`.
+- `scripts/`: baixar dados, desenhar e conferir um mapa gerado. A lista de comandos está em `mapa-tdm.md`. Para treino com bots, também `esconde.py` (quem se vê), `caminho.py` (rota livre) e `simula.py` (botões e renascimento).
 
 ## Fluxo
 
@@ -37,6 +37,7 @@ O Claude projeta e diagnostica; o usuário monta (ou carrega o `.pugc` gerado) e
 - Medidas em centímetros: 1 m = 100.
 - Bots só têm os comportamentos *None* e *Follow Navigation*. Não prometa bot que atira ou reage.
 - O Dispositivo de Movimento só se liga à Área de Acionamento. Para alvo móvel, use bot com navegação.
+- Bot dá o ponto de navegação por alcançado antes de chegar: pontos a menos de uns 2 m fazem ele só virar no lugar.
 - Não há Desfazer. Mande salvar uma versão nova antes de cada etapa.
 
 ## Formato da ficha
@@ -53,6 +54,6 @@ Use os nomes em PT-BR com o inglês entre parênteses, pois o idioma do jogo pod
 
 ## Arquivos .pugc
 
-Para entregar um mapa pronto, use os geradores do projeto como base: `mapa-porto/gerar_porto.py` (TDM 4x4, modelo mais completo), `mapa-templo/gerar_templo.py` e `mapa-vila/gerar_vila.py` (TDM 4x4), `mapa-armazem/gerar_armazem.py` (TDM 4x4) e `mapa-recuo/gerar_mapa.py` (treino). Eles escrevem o arquivo e reabrem para conferir. Não abra mapas feitos por outras pessoas: para estudar um, o usuário carrega no editor (F10) e manda capturas.
+Para entregar um mapa pronto, use os geradores do projeto como base: `mapa-porto/gerar_porto.py` (TDM 4x4, modelo mais completo), `mapa-templo/gerar_templo.py` e `mapa-vila/gerar_vila.py` (TDM 4x4), `mapa-armazem/gerar_armazem.py` (TDM 4x4) `mapa-recuo/gerar_mapa.py` (treino simples) e `mapa-peek/gerar_peek.py` (estação de treino com bots e botões). Eles escrevem o arquivo e reabrem para conferir. Não abra mapas feitos por outras pessoas: para estudar um, o usuário carrega no editor (F10) e manda capturas.
 
 Medidas das peças e lições de montagem: [references/pecas.md](references/pecas.md).

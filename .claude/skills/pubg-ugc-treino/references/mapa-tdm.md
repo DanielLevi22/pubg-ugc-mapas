@@ -82,6 +82,7 @@ python lado.py   PASTA MAPA.pugc GERADOR.py                 # troca de lado: 30 
 python pisca.py  PASTA MAPA.pugc GERADOR.py                 # textura piscando
 python anda.py   PASTA MAPA.pugc GERADOR.py ponte:0,25,0.57 # caminhos, fuga, visão e linhas de tiro
 python alto.py   PASTA MAPA.pugc GERADOR.py -7.8,7.8,-25.2,-22.8,2.68  # ponto alto: quem sobe, quanto acerta, cobertura embaixo
+python esconde.py PASTA MAPA.pugc GERADOR.py VISTAS.json                # treino: bots visíveis escondido e saindo
 python colorida.py PASTA MAPA.pugc GERADOR.py VISTAS.json SAIDA        # imagens coloridas e planta com rotas
 ```
 

@@ -2,7 +2,7 @@
 Enterradas ou com menos de 0,2 m2 podem ficar."""
 from cena import *;from malha import ler,caixa;import math,collections
 TOL=.03
-RETAS=EXTRAS or ['13001','13002','13004','13005','13010','12042','12059']  # peças de face reta
+RETAS=EXTRAS or ['13001','13002','13004','13005','13010','12016','12017','12042','12059']  # peças de face reta
 cx={}
 def faces(it,n):
     k=it['k']

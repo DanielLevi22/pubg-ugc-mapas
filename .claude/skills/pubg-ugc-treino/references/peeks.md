@@ -31,7 +31,7 @@ A tela mostra E na saída do CDC CAQ, embora o nome fale em "CDC". CDC CAQ e bad
 - **CDC CAQ:** o mais difícil. Surpreende quem está segurando o ângulo ou fazendo AD, com a mira já posta nele. Ele mesmo erra se não estiver aquecido.
 - **Escopeta:** segurar o tiro sem mira antes de sair e apertar a mira (ADS) no meio, porque fecha o espalhamento. Atirar, cobrir, repetir. Pela esquerda é bem mais difícil.
 - **Tiro sem mira, esquerda:** muita gente sai inteira por esse lado e morre. Soltar o Q assim que atirar. Melhor com submetralhadora.
-- **Bad boy:** 5 teclas em parede reta; 4 teclas quando a cobertura é inclinada (carro, terreno).
+- **Bad boy:** 5 teclas atrás de muro baixo e reto, subindo e descendo (visto no quadro de 11:00 e na fala "up and down"; antes estava anotado errado como quina de parede); 4 teclas quando a cobertura é inclinada (carro, terreno).
 - **TPP clássico:** contra quem avança em você. Melhor com submetralhadora.
 - **Peek para câmera (13:57):** expõe o corpo todo; ele diz para nem aprender.
 

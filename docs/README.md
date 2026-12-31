@@ -10,6 +10,7 @@ Guias em português para PUBG no PC, em primeira (FPP) e terceira pessoa (TPP).
 ## Usar os mapas
 
 - [Baixar e jogar](../README.md#como-jogar)
+- [Treino de peek](../README.md#treino-de-peek): os cinco postos e o que faz cada botão.
 
 ## Criar mapas
 

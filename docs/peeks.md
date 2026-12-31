@@ -45,7 +45,7 @@ São toques curtos, de 0,05 a 0,25 segundo. **Não comece nessa velocidade**: ac
 
 **Clássico.** Para quando alguém avança em você. Atire sem abrir a mira. Melhor com submetralhadora, que deixa o personagem mais rápido.
 
-**Bad boy.** Em parede reta, use as 5 teclas. Atrás de carro ou em terreno inclinado, use a versão de 4 teclas do lado certo: você aproveita a inclinação e mostra menos do corpo.
+**Bad boy.** Atrás de um **muro baixo e reto**, use as 5 teclas: você sobe, atira por cima e desce. Atrás de carro ou em terreno inclinado, use a versão de 4 teclas do lado certo: você aproveita a inclinação e mostra menos do corpo.
 
 **Sem mira pela esquerda.** Muita gente sai inteira por esse lado e morre. Incline com Q, atire e **solte o Q logo**, para o personagem voltar sozinho. As primeiras balas são as mais precisas: são elas que têm de acertar.
 

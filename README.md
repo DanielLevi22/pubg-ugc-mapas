@@ -1,6 +1,6 @@
 # Mapas UGC para PUBG PC
 
-Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra equipe (TDM) e treino de recuo. Baixe o arquivo, coloque na pasta do jogo e jogue.
+Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra equipe (TDM), treino de peek e treino de recuo. Baixe o arquivo, coloque na pasta do jogo e jogue.
 
 ![Templo: visão geral](mapa-templo/01-geral-e-templo.png)
 
@@ -14,6 +14,7 @@ Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra e
 | **Vila** ⭐ | TDM até 4x4 | Vila mexicana colorida, com casas para invadir, mercado no centro e uma passarela | [mapa-vila](mapa-vila) |
 | **Porto** ⭐ | TDM até 4x4 | Cais com navio, guindastes, trem e contêineres coloridos, e um armazém fechado no centro | [mapa-porto](mapa-porto) |
 | **Armazém** | TDM até 4x4 | Galpão industrial inspirado no Warehouse do PUBG Mobile | [mapa-armazem](mapa-armazem) |
+| **Peek** ⭐ | Treino | Cinco postos para sair da cobertura, atirar e voltar, com bots que também fazem peek | [mapa-peek](mapa-peek) |
 | **Recuo** | Treino | Área para controlar o recuo de Beryl, AUG, Mk12 e Dragunov | [mapa-recuo](mapa-recuo) |
 
 Feitos para a versão **2612.1.1** do jogo.
@@ -28,7 +29,7 @@ Feitos para a versão **2612.1.1** do jogo.
 
 **Você precisa de** PUBG no PC. Quem cria a sala precisa do BATTLEGROUNDS Plus.
 
-1. **Baixe** um arquivo `.pugc`. Para o Templo, escolha pelo número de rodadas: [3](mapa-templo/templo-3rodadas.pugc), [5](mapa-templo/templo-5rodadas.pugc) ou [7](mapa-templo/templo-7rodadas.pugc). Para a Vila: [3](mapa-vila/vila-3rodadas.pugc), [5](mapa-vila/vila-5rodadas.pugc) ou [7](mapa-vila/vila-7rodadas.pugc). Para o Porto: [3](mapa-porto/porto-3rodadas.pugc), [5](mapa-porto/porto-5rodadas.pugc) ou [7](mapa-porto/porto-7rodadas.pugc). Na página do arquivo, use o botão de download.
+1. **Baixe** um arquivo `.pugc`. Para o Templo, escolha pelo número de rodadas: [3](mapa-templo/templo-3rodadas.pugc), [5](mapa-templo/templo-5rodadas.pugc) ou [7](mapa-templo/templo-7rodadas.pugc). Para a Vila: [3](mapa-vila/vila-3rodadas.pugc), [5](mapa-vila/vila-5rodadas.pugc) ou [7](mapa-vila/vila-7rodadas.pugc). Para o Porto: [3](mapa-porto/porto-3rodadas.pugc), [5](mapa-porto/porto-5rodadas.pugc) ou [7](mapa-porto/porto-7rodadas.pugc). Para o treino de peek: [peek.pugc](mapa-peek/peek.pugc). Na página do arquivo, use o botão de download.
 2. **Copie** para a pasta `%localappdata%\TslGame\Saved\UGC` (cole esse caminho na barra do Explorador de Arquivos). Se ela não existir, entre uma vez em uma sala UGC.
 3. **Crie a sala** no jogo: Jogar > Partida Personalizada > UGC Alpha > Criar. Em versões recentes pode aparecer "Playgrounds".
 4. **Carregue o mapa** com `F10`.
@@ -94,6 +95,38 @@ No meio do pátio há uma plataforma de contêineres, com uma escada para cada e
 
 ![Pátio de contêineres e plataforma](mapa-porto/02-patio-e-plataforma.png)
 
+## Treino de peek
+
+![Estação de peek: visão geral](mapa-peek/01-geral.png)
+
+Funciona em primeira (FPP) e terceira pessoa (TPP). Os bots não atiram: eles saem e voltam para a cobertura, mostrando só a cabeça e um ombro.
+
+| Posto | O que treina | Distância dos bots |
+|---|---|---|
+| P1 Direita | Sair pela direita | 22 a 25 m |
+| P2 Esquerda | Sair pela esquerda | 8 a 12 m |
+| P3 Sala | Porta de um pátio com dois andares, com bots no chão e nas janelas | 9 a 18 m |
+| P4 Muro | Parede alta e muro baixo | 46 a 50 m |
+| P5 Carro | Usar o carro como cobertura, pelos dois lados | 40 m |
+
+**Onde ficar:** verde é o seu lugar, no amarelo você pode sair por até 1 segundo, e no vermelho você toma dano.
+
+**Escolha o treino atirando nos botões vermelhos** do painel. O que está ligado fica com a borda verde.
+
+| Botão | O que faz |
+|---|---|
+| 1 BOT / TODOS | Um bot em lugar sorteado, ou um em cada lugar. Quem morre volta sozinho |
+| PARADO / PEEK / ANDANDO | O que os bots fazem |
+| VELOCIDADE 1 a 5 | Ritmo do modo PEEK, do mais lento ao mais rápido |
+| CAPA e COLETE 1 a 3, SEM | Proteção dos bots |
+| LIMPAR | Tira os bots e zera o placar |
+
+As armas e os acessórios ficam nas mesas do fundo. Você já nasce com AUG e Mk12 montadas.
+
+![Painel de botões e mesas](mapa-peek/05-placas.png)
+
+![Os postos P2 e P3](mapa-peek/03-p2-e-p3.png)
+
 ## Como funciona
 
 Os mapas não foram montados à mão. Cada um é um script em Python que calcula a posição de cada parede, arma, botão e ponto de nascimento e grava o arquivo `.pugc` que o editor abre.
@@ -105,6 +138,7 @@ python mapa-templo/gerar_templo.py 5     # Templo com 5 rodadas
 python mapa-vila/gerar_vila.py 5         # Vila com 5 rodadas
 python mapa-porto/gerar_porto.py 5       # Porto com 5 rodadas
 python mapa-armazem/gerar_armazem.py 7   # Armazém com 7 rodadas
+python mapa-peek/gerar_peek.py           # treino de peek
 ```
 
 O arquivo sai na mesma pasta do script. Para mudar o mapa, edite o script: as medidas estão em metros e cada trecho tem um comentário.
@@ -122,6 +156,7 @@ mapa-templo/      mapa Templo: arquivos .pugc, script e imagens
 mapa-vila/        mapa Vila: arquivos .pugc, script e imagens
 mapa-porto/       mapa Porto: arquivos .pugc, script e imagens
 mapa-armazem/     mapa Armazém
+mapa-peek/        treino de peek: arquivo .pugc, script e imagens
 mapa-recuo/       treino de recuo e ficha de montagem
 docs/             guias para jogar melhor e plano do site
 .claude/skills/   guia, medidas e ferramentas (também usados pelo Claude Code)

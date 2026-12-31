@@ -54,15 +54,17 @@ Se a autoligação não for aceita, use On Damaged → Change Score. Botão de z
 | #3 | On Condition Met | #10 | Start Timer |
 | #10 | On Time Reached | #34 | Spawn AI Player |
 
-A confirmar: se Máximo de Gerações (1–90) conta bots vivos ou o total criado. Teste com 1; se o bot não voltar, aumente. Com vários bots, o evento de eliminação não diz qual morreu, e a ação pode gerar em todos.
+A confirmar: se Máximo de Gerações (1–90) conta bots vivos ou o total criado. Teste com 1; se o bot não voltar, aumente. Com vários bots, o evento de eliminação não diz qual morreu, e a ação pode gerar em todos. Saída: uma equipe por bot (`mapa-peek/gerar_peek.py`).
 
 **Colete e capacete no bot** (dificuldade): #34 On AI Player Spawned → #12 Provide Item, Destinatário = Activating Player.
 
 ## 5. Bot em movimento
 
+Nomes no arquivo: `actionOption` = `NavigationMove` (é o *Follow Navigation* da tela); referência a outro dispositivo = `{"objectId": 39, "deviceIndex": n}`. Área (#6): `boxExtent` é meia medida, em cm (confirmado no jogo); `checkInterval` 0,101, porque 0,1 fica abaixo do mínimo. Exemplo: `mapa-peek/gerar_peek.py`.
+
 Navegação IA (#39): pontos A e B. A lista de próximos de A contém B, e a de B contém A, ambos com Equipe Autorizada = 2 e Valor Aleatório = 100. No #34: Comportamento = Follow Navigation, Primeiro Dispositivo = A.
 
-- Strafe: A e B a 4–6 m, perpendiculares à linha de tiro.
+- Strafe: A e B a 4–6 m, perpendiculares à linha de tiro. Menos de uns 2 m não serve: o bot dá o ponto por alcançado e só vira no lugar. Para movimento curto, ver *Repique* em [centro-treino.md](centro-treino.md).
 - Imprevisível: 4 pontos ou mais, com pesos diferentes (até 20 próximos por ponto; peso 0 nunca é escolhido).
 
 ## 6. Alvo aleatório (reação)
@@ -148,3 +150,8 @@ Formato: `AAAA-MM-DD — o que foi testado — resultado`. Cliente 2612.1.2.7.
 - 2026-12-30 — `templo-v3`, hoje `templo-*rodadas.pugc` — aprovado pelo usuário e tornado oficial. Medidas, regras e pendências em [mapa-tdm.md](mapa-tdm.md).
 - 2026-12-30 — `vila-*rodadas.pugc` — aprovado pelo usuário, com passarela a 2,6 m e pilhas de caixas de 2,5 m como cobertura embaixo.
 - 2026-12-30 — `porto-*rodadas.pugc` no jogo — testado e aprovado pelo usuário ("ta otimo"), na primeira versão. Não detalhou escadas, desempenho nem munição.
+- 2026-12-30 — `teste-p1.pugc`, um print — carrega; as áreas #6 aparecem como caixas translúcidas na cor escolhida e a amarela coincide com a tira de referência no chão, então `boxExtent` é meia medida e gira junto com o dispositivo. Vida em cerca de 75%: compatível com uma punição de 25 do #17, sem saber qual das duas. Placar em 3, sem saber se por bot ou pela bola; "1 vivos" naquele instante. O temporizador não aparece na tela com o jogador atrás da parede. A caixa colorida atrapalha a visão do alvo: na versão final, `visualizeColor` = `None` e marcar o chão com peças.
+- 2026-12-31 — `peek.pugc`, prints do usuário — bot recebe capa e colete do #12 por equipe; entregar duas vezes larga a sobra no chão. #6 desligado some da tela. Dispositivo #19 aceita escala 12. Placar da equipe 2 sobe com #1, então dá para contar mortes.
+- 2026-12-31 — `bSendOnEnemyKilledLast` com bots — bots amontoados e "1 vivo" no placar: não usar para saber que a leva acabou.
+- 2026-12-31 — #39 a 0,8 a 1,4 m um do outro — o bot só vira, não anda. A 4,3 m, anda e passa de uma janela à outra: raio de chegada estimado em 0,7 a 0,8 m.
+- 2026-12-31 — piso 13001/13002 em pé como parede — reprovado (parece camuflagem suja); painel 12016 aprovado.

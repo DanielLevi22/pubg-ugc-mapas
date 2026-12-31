@@ -15,7 +15,7 @@
 
 | # | Estação | Treina | Etapa | Próximo passo |
 |---|---|---|---|---|
-| 1 | **Peek** | sair, atirar e voltar | ideia | imagem da estação |
+| 1 | **Peek** | sair, atirar e voltar | arquivo (`mapa-peek/peek.pugc`); teste do P1 passou | usuário testar os 5 postos |
 | 2 | Spray | recuo de 10 a 100 m | arquivo (`mapa-recuo/recuo-v2.pugc`) | falta o retorno do usuário |
 | 3 | Pré-mira e primeiro tiro | mira na altura da cabeça | ideia | |
 | 4 | DMR | 100 a 200 m, parado e andando | ideia | depende dos bots |
@@ -30,8 +30,8 @@ Peek em primeiro foi sugestão do Claude; o usuário ainda não confirmou a orde
 
 Resolva dentro da estação 1, porque as outras dependem delas.
 
-- [ ] **Bot aparece?** No primeiro teste, com Máximo de Gerações = 1, não apareceu. Testar com valor maior e `Fill Test Players` desligado. Mapas de terceiros têm bots, então o editor permite.
-- [ ] **Bot anda** entre dois pontos (receita 5) e renasce (receita 4).
+- [x] (teste do P1, resposta geral do usuário) **Bot aparece?** No primeiro teste, com Máximo de Gerações = 1, não apareceu. Testar com valor maior e `Fill Test Players` desligado. Mapas de terceiros têm bots, então o editor permite.
+- [x] (idem) **Bot anda** entre dois pontos (receita 5) e renasce (receita 4).
 - [ ] **Área (#6) percebe o peek?** Ela deve detectar o corpo; não se sabe se a inclinação com Q/E conta.
 - [ ] **Stop Timer zera a contagem**, ou o próximo Start continua de onde parou?
 - [ ] **Quem leva o dano** quando o #17 é acionado pelo #10? Até saber, use Alvo = Selected Team, equipe 1, um jogador por vez.
@@ -77,9 +77,9 @@ Referência de mapa com bots (só a descrição; não abrir o arquivo): https://
 | Posto | Cobertura | Alvo | Peek treinado |
 |---|---|---|---|
 | P1 | parede reta, saindo pela direita | 25 m | AD, TPP clássico |
-| P2 | parede reta, saindo pela esquerda | 10–15 m | tiro sem mira pela esquerda |
-| P3 | porta de sala | 5 m | escopeta, direita e esquerda |
-| P4 | parede reta, com mira 3x | 50 m | CDC CAQ, bad boy de 5 teclas |
+| P2 | parede reta, saindo pela esquerda | 12 m | tiro sem mira pela esquerda |
+| P3 | sala fechada, uma porta de cada lado de um pilar | 5 m | escopeta, direita e esquerda |
+| P4 | parede alta e, ao lado, muro baixo de 1,2 m; mira 3x | 50 m | CDC CAQ na parede, bad boy de 5 teclas no muro |
 | P5 | carro ou cobertura inclinada | 40 m | bad boy de 4 teclas |
 
 As distâncias são palpite do Claude; o vídeo não dá números. Ordem de aprendizado sugerida: TPP clássico, bad boy, tiro sem mira pela esquerda, escopeta, CDC CAQ. O AD entra conforme o teclado.
@@ -89,7 +89,57 @@ As distâncias são palpite do Claude; o vídeo não dá números. Ordem de apre
 - *Área curta*, colada na quina: tolera até 1 s. On Enter → #10 Start Timer; On Exit → #10 Stop Timer; #10 On Time Reached → #17 Damage Player.
 - *Área funda*, um passo além: saiu demais, dano na hora. On Enter → #17 Damage Player. É ela que ensina, porque um peek bom dura 0,15 a 0,35 s e o temporizador só conta a partir de 1 s.
 
-Começar com dano 25 e profundidade da área curta de 60 cm; são palpites para ajustar no jogo.
+Dano 10 (25 matava rápido demais em treino) e área curta de 60 cm; ajustar no jogo.
+
+**Não punir quem avança com área invisível.** A 1ª versão tinha uma na frente da cobertura, e o usuário tomou dano sem entender por quê (2026-12-31). Limite se mostra com peça.
+
+**Estação completa:** `mapa-peek/gerar_peek.py` gera `peek.pugc`.
+
+- *Chão:* tapetes coloridos (#6 decorativo de 6 cm): verde = fique aqui, amarelo = pode sair, vermelho = dano. Uma tira cinza de 4 cm não foi entendida.
+- *Linha de tiro:* barreira vermelha 16103 com 0,55 m de altura; segura quem avança e não tapa o tiro.
+- *Bots espiando:* parede estreita com um bot em cada ponta (P1, P2 e P4). Conferir com `esconde.py`: 0% do corpo à vista escondido, só uma parte ao sair. Bot no canto da frente da sala não serve: aparece inteiro pela porta mesmo com o jogador escondido.
+- *Botões de atirar:* regra do usuário (2026-12-31): atirar só ativa **função do campo**, o botão é **vermelho e grande** (pilha de sacos de areia foi reprovada: não parece botão) e as **armas ficam na mesa** com todos os acessórios, como no TDM. Cada posto tem, no painel acima da cobertura: 1 BOT, TODOS, PARADO, PEEK, ANDANDO, VELOCIDADE 1 a 5, CAPA 1 a 3, COLETE 1 a 3, SEM e LIMPAR.
+- *Botão:* placa vermelha (#6 decorativo) com a bola RedBall (#19, `OnDamaged`) na frente. A bola tem uns 6 cm no jogo; vai com `scale3D` 12, e dispositivo aceita escala (visto no jogo).
+- *1 BOT:* sorteia um lugar; morreu, nasce outro. *TODOS:* todos os lugares; cada bot que morre volta sozinho 3 s depois. Para isso cada bot é uma equipe só dele (vaga n = equipe n+1): #3 `bSendOnDeathByEnemy` da equipe → #10 → #34 daquele lugar. `teamSize` = 1 + vagas. O usuário achou que "ficou bom" (2026-12-31), sem falar do renascimento em separado. Reserva que já funcionou (print de 2026-12-31, equipe 2 com 4 pontos): contar as mortes com #1 (`targetPoint`) e chamar a leva inteira. Não usar `bSendOnEnemyKilledLast`: os bots amontoavam, provavelmente porque o jogo não conta bot como vivo.
+- *Quantidade:* no máximo 1 ou 2 bots em cada ponta de cobertura (pedido do usuário), com as coberturas separadas.
+- **Receita do bot que faz peek (versão que o usuário achou "muito boa" no jogo, 2026-12-31). Usar em toda estação nova:**
+  1. Bot parado e teletransporte entre dois pontos; nunca andando.
+  2. Encostado no cover, com a posição calculada do olho de quem atira: aparece cabeça e um ombro.
+  3. Escondido = 0% à vista. Cover alto: recua para dentro. Cover baixo: some para trás da parede do fundo e volta no mesmo lugar.
+  4. Vizinhos do mesmo lado em ritmos diferentes.
+  5. Um bot por vaga: limpar no botão, limpar de novo 1 s depois e só então nascer.
+  6. Antes de entregar: `esconde.py` (0% escondido), `simula.py` (sem repetido, sem vizinhos juntos) e olhar as imagens de onde o jogador olha.
+- *Quanto do bot aparece (pedido do usuário com print, 2026-12-31):* só cabeça e um ombro, com o corpo cortado pela quina, e pelo peitoril nas janelas. Vale para todos os bots. Montagem aprovada no jogo:
+  - *Encostado:* centro do corpo 0,55 m atrás do cover (`ENCOSTO`). A até 1,8 m atrás, cada ângulo mostrava um tanto diferente, até o corpo inteiro. Perto demais, o jogo pode empurrar o bot no teletransporte.
+  - *Medido do olho de quem sai no peek* (`OLHO` e `repica` em `gerar_peek.py`): a linha do olho ao bot passa 0,03 m para fora da quina no chão e 0,12 m nas janelas. Bot do outro lado do pátio pode aparecer menos ou sumir; aparece ao sair pela outra porta.
+  - *Cobertura baixa:* 1,4 m de altura (`ALTURA`), para um bot em pé mostrar só cabeça e ombros. As peças originais têm de 0,9 a 1,2 m e mostravam o peito.
+  - *Cobertura baixa no PEEK:* o bot some para trás da parede de tijolo do fundo e volta no mesmo lugar; de quem atira, parece que agachou e levantou. Antes ele pulava 0,9 m para o lado com a cabeça sempre à vista. Não há ação para agachar um bot já nascido.
+- *Modos dos bots (pedido do usuário, 2026-12-31):* botões PARADO, PEEK (padrão) e ANDANDO, válidos para todos os postos. O comportamento é fixo em cada #34, então cada lugar tem três, e só os do posto e do modo em uso ficam ligados (`PREPARA_<modo>`). Trocar o modo tira os bots e recomeça a função em uso (`RELE_*`).
+  - *PARADO:* o mesmo ponto em que o bot do PEEK aparece.
+  - *PEEK:* vaivém curto na ponta, como quem aperta A e D, por teletransporte; recolhe 0,95 m e some por completo.
+  - *ANDANDO:* caminho de uns 4 m; nas janelas do lado, passa de uma para a outra. O usuário gostou como modo à parte.
+  - **Raio de chegada do #39:** o jogo dá o ponto por alcançado antes de o bot chegar. Pontos a 0,8 a 1,4 m: só vira no lugar. A 2,55 m: o usuário achou que anda demais para um peek. A 4,3 m: anda quase tudo.
+  - O bot vira o corpo para onde anda; o editor não tem passo lateral nem opção de olhar para o jogador. O usuário não gostou: parece ir para frente e para trás.
+  - *PEEK por teletransporte (#13 `TeleportToTarget`), confirmado no jogo no P1 (2026-12-31): o usuário "gostou muito" e pediu em todos os postos.* Bot parado (`Nothing`), alternando dentro e fora. É o mesmo bot, então o dano acumula (exigência do usuário). Andar não serve: o bot para antes da ponta e no P3 as janelas ficaram vazias. **A confirmar:** bot no andar de cima não cai; qual alvo pega, `HasTagPlayer` (etiqueta do #8) ou `SelectedPlayer`. Hoje os dois vão juntos; sabendo qual pega, sobram 56 dispositivos.
+  - *VELOCIDADE 1 a 5 (pedido do usuário):* vale para o PEEK em todos os postos. Volta inteira / tempo fora: 2,2/0,9, 1,7/0,7, 1,3/0,55 (padrão), 1,0/0,45 e 0,7/0,3 s. **A confirmar** no jogo se a 5 aguenta o ritmo.
+  - *Relógio:* o #10 não aceita menos de 1 s nem muda de tempo, então há um conjunto por velocidade, igual para todos os bots; o botão para todos e começa um. Cada "sai" já agenda o próximo "sai" e a "volta" dele. Quem sai com quem está em `RITMO`. Um conjunto por vaga passaria do limite de dispositivos.
+  - *Vizinhos do mesmo lado nunca saem juntos (pedido do usuário, 2026-12-31).* P1, P2, P4 e P5: dois grupos alternados. P3 (13 bots): rodízio de quatro grupos, uns 3 à mostra por vez; cada bot sai uma volta sim, outra não. A lista `VIZINHOS` é conferida por `simula.py`.
+  - *Bot repetido (visto no jogo, 2026-12-31):* ficavam dois na mesma vaga, e um empurrava o outro uns 0,7 m para longe da quina. Causa provável, reproduzida no simulador e não provada no jogo: a morte pela limpeza conta como abate e agenda um retorno; ou o bot com menos de 1 s de vida, invencível, escapa dela. Correção, aprovada no jogo: segunda limpeza 1 s depois do botão (`ZERA_1`), e cada morte limpa a vaga inteira.
+  - Dois bots na mesma cobertura andam em fileiras separadas por 0,9 m, para não se baterem.
+  - Conferir com `caminho.py` (bate em peça? tem piso?), `esconde.py` (à mostra/recolhido/andando) e `simula.py` (mede também o tempo de cada velocidade).
+- *P3, pátio de dois andares (pedido do usuário):* 16 x 21 m, sem teto, três janelas altas na frente, duas de cada lado, duas portas e coberturas no térreo: 13 bots. Janela lateral só serve a uns 10 m ou mais da porta: mais perto, o bot aparece com o jogador escondido. Atrás de janela, tijolo: branco sobre branco some.
+- *Limite de 100 ações por dispositivo:* com 13 vagas e três modos os botões chegam a 98. Mais bots exige dividir o botão com um #10. O mapa está com 994 dispositivos, para um limite de 1000: antes de pôr mais alguma coisa, cortar.
+- *Capa e colete nos bots:* um #12 por nível e por vaga, `recipientType` = equipe da vaga; o kit vale para todos os postos e a luz acende em todos. `TriggerDummySpawn` do #34 inicia um #10 que entrega 1 s depois, uma vez só: com duas entregas o chão encheu de capas e coletes. Bot aceita item do #12 (print de 2026-12-31).
+- *Kit padrão dos bots:* capa 2 e colete 2 (pedido do usuário). SEM deixa os próximos sem nada; LIMPAR só tira os bots e zera, o kit escolhido continua.
+- *Opção ativa acesa:* placa #6 verde maior que a vermelha, com `ActivateDevice`/`DeactivateDevice`. Funciona: desligada some, ligada aparece de dia (print de 2026-12-31). As luzes #33 saíram.
+- *Distância:* mesas a uns 18 m do painel. A 7 m o usuário tinha de mirar para cima o tempo todo.
+- *Mesa de madeira:* o usuário pediu outro material no lugar do concreto 13004; `tampo()` faz tábuas com a viga 12068 achatada.
+- *Material das paredes:* os pisos 13001/13002 em pé parecem camuflagem suja e foram reprovados. `parede()` usa o painel branco 12016 do campo de treino (322 triângulos), enterrado no chão em vez de achatado; teto liso 13010 (12). No jogo ficou bom (print de 2026-12-31).
+- *FPS:* o usuário sentiu queda (2026-12-31). Contar triângulos antes de entregar: os 88 contêineres 16058/16061 da borda tinham 553 mil dos 656 mil. Com o muro 12017 (244 cada) o mapa ficou em cerca de 116 mil. Contêiner só em pouca quantidade. **A confirmar:** se resolveu; se não, os próximos suspeitos são as 760 peças das letras e os volumes #6 translúcidos.
+- *Botão atingido se desliga e volta em 1 s* (#10 → `ActivateDevice`), senão rajada ou chumbo de escopeta repete a função.
+- *Letras:* não há texto livre nem peça de letra. `escrever()` em `gerar_peek.py` faz cada traço com o piso 13002 visto de topo (borda creme, a testar). Traço de 0,5 m ou mais, letra de 0,9 m ou mais. Não usar o cubo 16200 reduzido: a poucos metros ele some e só fica a sombra (print de 2026-12-31).
+- No muro baixo e no carro o peek é para cima e não há punição.
+- Cada lugar gera até 90 bots.
 
 **FPP e TPP:** os mesmos postos servem aos dois. Em P1 e P2, o alvo precisa variar de posição, senão o TPP decora e o FPP não treina reação. Ver a tabela em [peeks.md](peeks.md).
 
@@ -102,6 +152,24 @@ Começar com dano 25 e profundidade da área curta de 60 cm; são palpites para 
 5. Copiar para P2 a P5.
 
 Se os bots falharem, a estação continua útil com alvos fixos.
+
+### Teste do P1 (arquivo de teste já apagado)
+
+Botão com 1 tambor: bot sorteado (abateu, outro nasce em 1 s). 2 tambores: bot que anda a 20 m. 3 tambores: zera o placar. Bola vermelha sobre o tambor: alvo fixo de reserva. Temporizador à vista de propósito.
+
+Resultado em 2026-12-30: o usuário disse "ta funcionando como voce ta falando", sem responder item por item. Tomado como: bots aparecem, renascem e andam, e a punição funciona. Inclinação e peek muito rápido continuam **sem resposta clara**.
+
+O que cada resultado decide:
+
+| Pergunta | Se sim | Se não |
+|---|---|---|
+| O bot sorteado aparece? | segue o plano | alvos fixos #19 |
+| O bot que anda aparece e anda? | DMR com alvo móvel | falta malha de navegação na plataforma suspensa? testar no chão da ilha |
+| ~~A área amarela cobre exatamente a tira cinza do chão?~~ | **sim**, print de 2026-12-30: `boxExtent` é meia medida | |
+| Inclinar sem dar o passo aciona a amarela? | a área serve também para o lean | só passos são punidos |
+| Um peek rápido faz o temporizador piscar? | a #6 vê saídas curtas | punição só pela vermelha |
+| O temporizador volta a zero a cada saída? | Stop zera | trocar por outro circuito |
+| Tomou dano ao demorar 1 s no amarelo? E ao pisar no vermelho? | circuitos valem | ver o Alvo do #17 |
 
 ## Ideias guardadas
 
