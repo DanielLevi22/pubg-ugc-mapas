@@ -11,6 +11,7 @@ Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra e
 | Mapa | Tipo | Como é | Arquivos |
 |---|---|---|---|
 | **Templo** ⭐ | TDM até 4x4 | Templo coreano com três rotas e um grande palácio fechado no centro | [mapa-templo](mapa-templo) |
+| **Vila** ⭐ | TDM até 4x4 | Vila mexicana colorida, com casas para invadir, mercado no centro e uma passarela | [mapa-vila](mapa-vila) |
 | **Armazém** | TDM até 4x4 | Galpão industrial inspirado no Warehouse do PUBG Mobile | [mapa-armazem](mapa-armazem) |
 | **Recuo** | Treino | Área para controlar o recuo de Beryl, AUG, Mk12 e Dragunov | [mapa-recuo](mapa-recuo) |
 
@@ -18,7 +19,7 @@ Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra e
 
 **Você precisa de** PUBG no PC. Quem cria a sala precisa do BATTLEGROUNDS Plus.
 
-1. **Baixe** um arquivo `.pugc`. Para o Templo, escolha pelo número de rodadas: [3](mapa-templo/templo-3rodadas.pugc), [5](mapa-templo/templo-5rodadas.pugc) ou [7](mapa-templo/templo-7rodadas.pugc). Na página do arquivo, use o botão de download.
+1. **Baixe** um arquivo `.pugc`. Para o Templo, escolha pelo número de rodadas: [3](mapa-templo/templo-3rodadas.pugc), [5](mapa-templo/templo-5rodadas.pugc) ou [7](mapa-templo/templo-7rodadas.pugc). Para a Vila: [3](mapa-vila/vila-3rodadas.pugc), [5](mapa-vila/vila-5rodadas.pugc) ou [7](mapa-vila/vila-7rodadas.pugc). Na página do arquivo, use o botão de download.
 2. **Copie** para a pasta `%localappdata%\TslGame\Saved\UGC` (cole esse caminho na barra do Explorador de Arquivos). Se ela não existir, entre uma vez em uma sala UGC.
 3. **Crie a sala** no jogo: Jogar > Partida Personalizada > UGC Alpha > Criar. Em versões recentes pode aparecer "Playgrounds".
 4. **Carregue o mapa** com `F10`.
@@ -50,6 +51,23 @@ Os dois lados são espelhados, para nenhuma equipe ter vantagem. Tambores azuis 
 
 ![Dentro do templo](mapa-templo/02-dentro-do-templo.png)
 
+## Mapa Vila
+
+![Vila: visão geral](mapa-vila/01-geral.png)
+
+![Planta da Vila com as três rotas](mapa-vila/00-planta.png)
+
+| Rota | O que tem | Boa para |
+|---|---|---|
+| Norte | Feira coberta com barracas e bancas | Perto e média distância |
+| Centro | Mercado fechado com porta nos quatro lados e caixas dentro | Curta distância |
+| Sul | Avenida com ônibus e carros batidos | Longa distância, Mk12 |
+| Casas e becos | Três casas mobiliadas de cada lado | Flanco e emboscada |
+
+A passarela fica entre o mercado e a avenida, com uma escada para cada equipe. Quem sobe enxerga mais, e quem está embaixo tem pilhas de caixas para se proteger.
+
+![Passarela, avenida e feira](mapa-vila/03-passarela-e-feira.png)
+
 ## Como funciona
 
 Os mapas não foram montados à mão. Cada um é um script em Python que calcula a posição de cada parede, arma, botão e ponto de nascimento e grava o arquivo `.pugc` que o editor abre.
@@ -58,6 +76,7 @@ Para gerar de novo, você precisa do Python 3 e do `openssl`, que vem com o [Git
 
 ```bash
 python mapa-templo/gerar_templo.py 5     # Templo com 5 rodadas
+python mapa-vila/gerar_vila.py 5         # Vila com 5 rodadas
 python mapa-armazem/gerar_armazem.py 7   # Armazém com 7 rodadas
 ```
 
@@ -73,6 +92,7 @@ As [ferramentas de conferência](.claude/skills/pubg-ugc-treino/scripts) testam 
 
 ```text
 mapa-templo/      mapa Templo: arquivos .pugc, script e imagens
+mapa-vila/        mapa Vila: arquivos .pugc, script e imagens
 mapa-armazem/     mapa Armazém
 mapa-recuo/       treino de recuo e ficha de montagem
 .claude/skills/   guia, medidas e ferramentas (também usados pelo Claude Code)

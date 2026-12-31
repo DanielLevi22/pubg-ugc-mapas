@@ -1,6 +1,6 @@
 # Guia: criar um mapa TDM novo
 
-Aprendido no Armazém (v1 a v6) e no Templo (v1 a v3, aprovado pelo usuário em 2026-12-30). Modelo oficial: `mapa-templo/gerar_templo.py`.
+Aprendido no Armazém (v1 a v6), no Templo (v1 a v3) e na Vila (com passarela), os dois últimos aprovados pelo usuário em 2026-12-30. Modelos: `mapa-templo/gerar_templo.py` e `mapa-vila/gerar_vila.py`.
 
 ## Fluxo que funcionou
 
@@ -19,7 +19,7 @@ Aprendido no Armazém (v1 a v6) e no Templo (v1 a v3, aprovado pelo usuário em 
 | Área | cerca de 109 x 76 m | |
 | Base até o centro | 58 a 66 m andando | 45 a 51 m ficou apertado; 65 a 71 m, longe demais |
 | Muro de cobertura | 1,2 m | atira por cima em pé, esconde agachado; 2,5 m foi reprovado |
-| Piso elevado | até 0,6 m | 2,9 m (ponte) e 4 m (pavilhão) foram reprovados: quem sobe vê tudo |
+| Piso elevado | pode, se o lado adversário tiver cobertura contra quem está em cima | a ponte de 2,9 m foi reprovada porque deixava todo o lado adversário descoberto, não por ser ponte (esclarecido em 2026-12-30) |
 | Muro externo | 4,7 m; 6,5 m atrás das bases | ninguém escala nem pelo teto da base |
 | Biombo na porta da base | 3 m | impede tiro em quem renasce |
 
@@ -27,6 +27,8 @@ Aprendido no Armazém (v1 a v6) e no Templo (v1 a v3, aprovado pelo usuário em 
 
 - **Espelhe em x** (`esp`): as duas equipes têm o mesmo caminho e a mesma cobertura.
 - **Prédio fechado no centro**, com porta nos quatro lados: tapa a visão de base a base e cria luta de perto. Dentro, caixas de 1,2 m e **um bloqueio de 3 m no meio**, porque portas alinhadas viram linha de tiro entre as bases.
+- Ponto alto: quem está em cima atira por cima de muro de 1,2 m. Embaixo, ponha prédios, telhados ou bloqueios altos no caminho do adversário, e confira com `anda.py` quanto do mapa se vê lá de cima.
+- Escada: a peça 14020 tem o primeiro degrau alto demais. Use dois lances de 1,3 m com o alicerce enterrado, como na Vila; confira com `anda.py` se dá para subir.
 - Muros baixos não tapam a visão. Quem tapa são os prédios, então distribua-os pelo mapa.
 - Baixar uma construção grande também abre linhas de visão. Meça de novo depois de cada mudança de altura.
 - Cor identifica o **lado do mapa**, não a equipe, porque as bases trocam a cada rodada.
@@ -68,6 +70,10 @@ python lado.py   PASTA MAPA.pugc GERADOR.py                 # troca de lado: 30 
 python pisca.py  PASTA MAPA.pugc GERADOR.py                 # textura piscando
 python anda.py   PASTA MAPA.pugc GERADOR.py ponte:0,25,0.57 # caminhos, fuga, visão e linhas de tiro
 ```
+
+`corte.py PASTA ID [z0 z1 célula]` desenha a planta de uma peça, para achar portas e paredes de um prédio.
+
+Referência da Vila (`mapa-vila/gerar_vila.py`, com passarela a 2,6 m, aprovada pelo usuário): 0 linha saída-saída, visão mediana do chão 12%, 63 e 64 m até o mercado, 73 m até a passarela, 80 m até a feira e 83 m até a avenida. Da passarela se acerta 25% do chão de um lado e 34% do outro, com cobertura a 2,4 m (mediana) e 8,5 m no pior ponto.
 
 Referência do Templo oficial: nenhum spawn preso, fuga 0, 1 linha de tiro saída-saída em 625, visão mediana do chão perto de 28%, ponte 41%, torre 38%.
 

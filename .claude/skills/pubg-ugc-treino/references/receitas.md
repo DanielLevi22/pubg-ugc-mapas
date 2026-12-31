@@ -143,6 +143,7 @@ Formato: `AAAA-MM-DD — o que foi testado — resultado`. Cliente 2612.1.2.7.
 - A confirmar — `armazem-v4-*rodadas.pugc`: botão que entrega arma montada; troca de lado por rodada (#9 SpecificRound ativa e desativa os #2); mesas na segunda rodada; caixa de loot; mudar a quantidade de rodadas pelo jogo (o usuário relatou que não funciona).
 - 2026-12-30 — v4 no jogo — botões (#18 Controller) e armas aparecem nas mesas; com `bInfiniteAmmo` o pente nunca baixa de 40. Para gastar e recarregar sem bala no inventário: `bInfiniteAmmo` falso e `bReloadWithoutAnyAmmo` verdadeiro (na v6, a confirmar).
 - 2026-12-30 — textura piscando — tábuas do pé das mesas estavam duplicadas no mesmo plano. Antes de entregar, procure faces retas de peças diferentes a menos de 3 cm no mesmo plano.
-- 2026-12-30 — `templo-v1` no jogo — cores das peças do templo, tijolo e árvores aparecem bem; dá para subir na ponte. Ponte com piso a 2,9 m foi considerada injusta: quem sobe enxerga tudo.
+- 2026-12-30 — `templo-v1` no jogo — cores das peças do templo, tijolo e árvores aparecem bem; dá para subir na ponte. Ponte com piso a 2,9 m foi considerada injusta porque deixava o lado adversário inteiro sem cobertura; ponte em si não é problema.
 - 2026-12-30 — `templo-v2` no jogo — muradas de 2,5 m foram consideradas altas demais: o usuário quer atirar por cima delas em pé. Usar 1,2 m.
 - 2026-12-30 — `templo-v3`, hoje `templo-*rodadas.pugc` — aprovado pelo usuário e tornado oficial. Medidas, regras e pendências em [mapa-tdm.md](mapa-tdm.md).
+- 2026-12-30 — `vila-*rodadas.pugc` — aprovado pelo usuário, com passarela a 2,6 m e pilhas de caixas de 2,5 m como cobertura embaixo.

@@ -86,7 +86,8 @@ def ve(a, b):
 
 lugar = lambda n, k: ((n % NX) * C - LX + .1, (n // NX) * C - LY + .1, Z0 + k * H)
 spawns = [p for o, p, d in disp if o["objectId"] == 2 and d["activationRoundPhase"] != "None"]
-lado = {s: [p for p in spawns if (p[0] > 0) == (s > 0)] for s in (-1, 1)}
+# começa pelo spawn do meio: as bases são giradas, e sair de uma ponta daria distâncias diferentes às equipes
+lado = {s: sorted((p for p in spawns if (p[0] > 0) == (s > 0)), key=lambda p: abs(p[1])) for s in (-1, 1)}
 alvos = {e.split(":")[0]: tuple(map(float, e.split(":")[1].split(","))) for e in EXTRAS}
 for s in (-1, 1):
     d = busca((cel(*lado[s][0][:2]), G))
