@@ -79,10 +79,10 @@ Referência de mapa com bots (só a descrição; não abrir o arquivo): https://
 | P1 | parede reta, saindo pela direita | 25 m | AD, TPP clássico |
 | P2 | parede reta, saindo pela esquerda | 12 m | tiro sem mira pela esquerda |
 | P3 | sala fechada, uma porta de cada lado de um pilar | 5 m | escopeta, direita e esquerda |
-| P4 | parede alta e, ao lado, muro baixo de 1,2 m; mira 3x | 50 m | CDC CAQ na parede, bad boy de 5 teclas no muro |
+| P4 | parede alta e, ao lado, muro baixo de 1,2 m; mira 3x | 50 m | CDE CAQ na parede, bad boy de 5 teclas no muro |
 | P5 | carro ou cobertura inclinada | 40 m | bad boy de 4 teclas |
 
-As distâncias são palpite do Claude; o vídeo não dá números. Ordem de aprendizado sugerida: TPP clássico, bad boy, tiro sem mira pela esquerda, escopeta, CDC CAQ. O AD entra conforme o teclado.
+As distâncias são palpite do Claude; o vídeo não dá números. Ordem de aprendizado sugerida: TPP clássico, bad boy, tiro sem mira pela esquerda, escopeta, CDE CAQ. O AD entra conforme o teclado.
 
 **Punição, em duas áreas (#6) fora da cobertura:**
 
@@ -184,3 +184,17 @@ O que cada resultado decide:
 
 - Rotina diária de 15 a 20 minutos passando pelas estações.
 - Repetir a mesma quina muda pouco o treino: variar altura e lado a cada tentativa.
+
+## Ideia guardada: Peek Avançado (2027-01-01)
+
+Segundo mapa, separado do `mapa-peek`, com orçamento próprio de dispositivos. **Só existem as imagens; o usuário pediu para guardar a ideia, sem montar.**
+Imagens e cenário em `mapa-peek-avancado/` (`prototipo.py` aproveita as funções de `mapa-peek/gerar_peek.py` e gera os JSON das vistas).
+
+1. Quina fina: amarelo de 30 cm, dos dois lados, bots a 12 e 16 m.
+2. Primeira bala: cobertura de 1,5 m, só a cabeça aparece, a 10, 17 e 26 m.
+3. Fatiar a sala: 5 passos, 5 esconderijos, um bot sorteado; cada passo abre um esconderijo (conferido em planta).
+4. Surpresa: parede alta e muro baixo, tempo e lugar sorteados, 6 saídas de 14 a 38 m.
+5. Prova: 60 s, bots sorteados de 12 a 34 m, pontos no HUD.
+
+Nunca testado no jogo: dano só na cabeça (#31 com o corpo em 0), tempo sorteado (#22) e pontos (#1). Ao retomar, montar antes um
+arquivo de teste com os postos 2 e 4.

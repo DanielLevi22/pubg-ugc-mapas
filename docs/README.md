@@ -5,7 +5,8 @@ Guias em português para PUBG no PC, em primeira (FPP) e terceira pessoa (TPP).
 ## Jogar melhor
 
 - [O que treinar](o-que-treinar.md): as oito habilidades e uma rotina de 15 a 20 minutos.
-- [Peeks](peeks.md): sair da cobertura, atirar e voltar, com as teclas e os tempos de cada técnica.
+- [Peeks](peeks.md): sair da cobertura, atirar e voltar, com desenhos passo a passo e as teclas de cada técnica.
+- [Teclado Wooting](teclado-wooting.md): como ver a configuração de um jogador pelo código do perfil.
 
 ## Usar os mapas
 

@@ -317,7 +317,7 @@ for s in (-1, 1):  # corredor alto de cada lado, com duas janelas para o pátio
 repica("P3", c + 0.9, predio, PISO, (0, -1), LINHA + 17.9)  # janela alta do meio
 peca(16014, LINHA + 9, c, 90, 0, (1, 1, 1.3), centro=(-0.145, 0))  # caixa no meio, 2,6 x 1,3 x 1,9 m: mais baixa, a cabeça de quem se esconde aparecia
 
-# P4: parede alta à esquerda (CDC CAQ) e muro baixo à direita (bad boy de 5 teclas), alvo a 50 m
+# P4: parede alta à esquerda (CDE CAQ) e muro baixo à direita (bad boy de 5 teclas), alvo a 50 m
 c = POSTOS["P4"]
 parede(LINHA, LINHA + 0.2, c - 4.9, c - 1.3, 0, 3)
 areas("P4", c - 1.3, 1, 2.3)

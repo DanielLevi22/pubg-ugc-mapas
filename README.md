@@ -22,7 +22,8 @@ Feitos para a versão **2612.1.1** do jogo.
 ## Aprender
 
 - [O que treinar](docs/o-que-treinar.md): as oito habilidades e uma rotina de 15 a 20 minutos.
-- [Peeks](docs/peeks.md): teclas e tempos de cada técnica, para FPP e TPP.
+- [Peeks](docs/peeks.md): desenhos passo a passo e teclas de cada técnica, para FPP e TPP.
+- [Teclado Wooting](docs/teclado-wooting.md): como ver a configuração de um jogador pelo código do perfil.
 - [Todos os guias](docs/README.md), incluindo como criar mapas.
 
 ## Como jogar
