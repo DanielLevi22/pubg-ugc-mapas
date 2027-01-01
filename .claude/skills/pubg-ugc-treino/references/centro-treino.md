@@ -180,6 +180,22 @@ O que cada resultado decide:
 | O temporizador volta a zero a cada saída? | Stop zera | trocar por outro circuito |
 | Tomou dano ao demorar 1 s no amarelo? E ao pisar no vermelho? | circuitos valem | ver o Alvo do #17 |
 
+## Progressão do campo de treino (2027-01-01)
+
+O campo segue as seis etapas de `docs/plano-de-treino.md`; cada estação diz qual etapa treina. Ordem de montagem sugerida pelo Claude, a confirmar com o usuário:
+
+| Ordem | Estação | Etapas | Aproveita | Depende de |
+|---|---|---|---|---|
+| 1 | **Quina da direita:** com e sem E; depois ver e atirar | 2, 3 | P1 do `mapa-peek`, com vermelho mais colado | teste 1 (`docs/teste-de-peek.md`) |
+| 2 | **Dois lados:** tronco ou bloco estreito, alvo alternado | 2, 4 | bot com teletransporte | – |
+| 3 | **Bad boy em etapas:** muro baixo, vermelho à esquerda e à direita (subir e descer sem sair do lugar) | 1, 2, 3 | P4 | teste 3 |
+| 4 | **Três distâncias:** primeira bala, rajada, tiro a tiro e dois alvos | 3, 4 | posto 2 do Peek Avançado | – |
+| 5 | **Parou, pagou:** dano em quem fica fora depois do abate | 5 | `OnDeath` do bot → #10 → #17 | #10 não conta menos de 1 s |
+| 6 | **Granada e entrada** | 4, 6 | – | – |
+| 7 | **Prova:** 60 s, tudo sorteado | 5, 6 | posto 5 do Peek Avançado | 1 a 5 aprovadas |
+
+Regra: uma estação só entra na seguinte etapa depois de aprovada no jogo. A velocidade dos bots (1 a 7) é o degrau da etapa 5.
+
 ## Ideias guardadas
 
 - Rotina diária de 15 a 20 minutos passando pelas estações.

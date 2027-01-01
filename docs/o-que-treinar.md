@@ -5,13 +5,15 @@ Um jogador completo não é só boa mira. Estas são as oito habilidades que o n
 | Habilidade | O que é | Como treinar | Mapa |
 |---|---|---|---|
 | **Spray** | Controlar o recuo no automático | Parede a 10, 30, 50 e 100 m, uma arma por vez | [Recuo](../mapa-recuo), em teste |
-| **Peek** | Sair da cobertura, atirar e voltar | [Guia de peeks](peeks.md) | em desenho |
+| **Peek** | Sair da cobertura, atirar e voltar | [Guia de peeks](peeks.md) | [Peek](../mapa-peek) |
 | **Pré-mira e primeiro tiro** | Já sair com a mira na altura da cabeça | Corredor com alvos em posições variadas | planejado |
 | **DMR** | Tiros seguidos de média e longa distância | Alvos de 100 a 200 m, parados e andando | planejado |
 | **Troca de alvo** | Passar de um inimigo a outro sem perder o controle | 2 a 4 alvos em sequência | planejado |
 | **Granada** | Acertar janela, porta e atrás de muro | Pontos fixos, repetindo o arremesso | planejado |
 | **Movimento** | Pular, passar por janelas, chegar na cobertura | Percurso com tempo | planejado |
 | **Decisão** | Escolher quando lutar e quando sair | 1v1 e [mapas TDM](../README.md#os-mapas) | TDM pronto |
+
+Para seguir passo a passo, com metas, use o [plano de treino](plano-de-treino.md).
 
 ## Rotina de 15 a 20 minutos
 

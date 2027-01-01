@@ -14,6 +14,8 @@ As técnicas desta página são do **NIXZYEE**, jogador profissional. Assista ao
 
 ## Por onde começar
 
+Esta é a ordem geral. Para treinar com etapas e metas, veja o [plano de treino](plano-de-treino.md).
+
 | Ordem | Peek | Dificuldade | FPP | TPP |
 |---|---|---|---|---|
 | 1 | Clássico | fácil | com inclinação e pré-mira | sim |
@@ -115,6 +117,70 @@ Fique o mais colado possível na quina. Funciona com a função SOCD, de teclado
 
 > **Aviso sobre SOCD:** não encontramos regra do PUBG que libere nem que proíba essa função. Outros jogos, como o Counter-Strike 2, proibiram. O risco é de quem usa. Os outros peeks saem sem ela, mas saiba que ele também a usa no Q/E.
 
+## Outros peeks, ainda não testados por nós
+
+O NIXZYEE continua sendo a base desta página. Os peeks abaixo vêm de **outros jogadores** e completam o que ele ensina, principalmente em FPP. **Nenhum foi testado por nós ainda.** Onde o vídeo não mostra o teclado, as teclas são nossa dedução.
+
+Quando medirmos no jogo, o aviso sai ou o peek sai. O jeito de medir está em [Teste de peek](teste-de-peek.md).
+
+### Direita sem inclinar (FPP)
+
+![Direita sem inclinar: mira aberta, D sem E, A](imagens/peeks/direita-sem-inclinar.svg)
+
+Para segurar um ângulo em porta ou quina reta. Cole na quina, deixe a mira aberta e dê só um passinho, **sem apertar E**.
+
+Num vídeo de 2020, o WackyJacky101 comparou a tela dos dois lados. Na quina de uma parede, o inimigo viu:
+
+| Como saiu | O que o inimigo viu |
+|---|---|
+| Direita, sem inclinar | nada |
+| Direita, com E | cabeça e braço |
+| Esquerda, com Q | cabeça e braço |
+| Esquerda, sem inclinar | até o corpo inteiro |
+
+Repare que pela **esquerda é o contrário**: ali, inclinar esconde mais. Fontes: [WackyJacky101](https://youtu.be/epoRNI7W_Ig?t=40), [Fludd (1:52)](https://youtu.be/SY9E6AqyBwQ?t=112) e [dweebh (4:14)](https://youtu.be/obeMCB6An98?t=254). Muita gente chama de *korean peek*, mas o nome também é usado para a saída inclinada.
+
+### Alto e baixo
+
+![Alto e baixo: sai em pé, volta, agacha escondido, sai baixo](imagens/peeks/alto-e-baixo.svg)
+
+Para sair de novo pela mesma quina. O inimigo continua mirando onde sua cabeça estava. O importante é **voltar inteiro para a cobertura** antes de trocar a altura. Fonte: [Fludd (2:31)](https://youtu.be/SY9E6AqyBwQ?t=151).
+
+### Dois lados
+
+![Dois lados: direita, volta, esquerda, volta](imagens/peeks/dois-lados.svg)
+
+Para árvore, poste ou bloco estreito. Não vire coreografia: às vezes repita um lado de propósito. Fontes: [WackyJacky101 (1:55)](https://youtu.be/aBfF5rK6CFw?t=115), [Fludd (3:03)](https://youtu.be/SY9E6AqyBwQ?t=183) e partidas do [xmpl](https://youtu.be/yYLEXUTNVtk?t=790), campeão mundial de 2026.
+
+### Ver e depois atirar
+
+![Ver e depois atirar: olha por um lado, volta, sai pelo outro atirando](imagens/peeks/ver-e-atirar.svg)
+
+A primeira saída é só para achar o inimigo. A segunda vem de outro ângulo, com a mira já no lugar. Fontes: respostas do Fludd nos comentários e uma partida do [Hakatory (17:18)](https://youtu.be/GINUvGajC6E?t=1038).
+
+### Quando repetir a mesma saída
+
+- **De perto, não repita.** Mude a altura, o lado ou o ângulo.
+- **De longe, pode repetir** se ninguém estiver mirando em você. O Hakatory faz isso com mira de longe.
+
+### Cuidado em TPP pela esquerda
+
+![A bala bate na quina se você sair pouco](imagens/peeks/bala-no-batente.svg)
+
+Com a câmera no ombro direito, você enxerga o inimigo antes de a arma passar da parede. Espere o **círculo amarelo** cair nele. Fonte: [TGLTN (0:13)](https://youtu.be/UgXlHpSPo38?t=13), maio de 2026.
+
+### Onde os jogadores discordam
+
+| Dúvida | NIXZYEE (o que seguimos) | Outros |
+|---|---|---|
+| Agachar | alternar | BadBoyy2k e xmpl também; TGLTN e dweebh preferem segurar |
+| Bad boy em muro reto | 5 teclas, com E no fim | BadBoyy2k: 4 teclas, sem o E, e o Q entra junto com o C |
+| Por onde começar | – | Fludd: o bad boy não deve ser o primeiro |
+
+Se você usar o agachar em **segurar**, as sequências com C desta página mudam: soltar o C já levanta.
+
+**Para aprender o bad boy em etapas**, o [BadBoyy2k (2:42)](https://youtu.be/oWeyxfg6eoM?t=162) começa só com o C, depois C + A e D + C sem sair do lugar, e só então acrescenta o Q.
+
 ## Configuração do NIXZYEE
 
 - **Teclado:** Wooting. Lemos o perfil que ele publicou (`98882799879c9a771261ab955f328e66ae03`) no site oficial, o [Wootility](https://wootility.io/), em 01/01/2027:
@@ -152,5 +218,5 @@ Não é obrigatório ter esse teclado: ele diz que o CDE CAQ não precisa de um 
 
 - Sair com o corpo inteiro. Bonito na câmera, ruim no jogo: sem um muro na frente, as pernas ficam todas expostas.
 - Atirar com o círculo amarelo na parede.
-- Repetir a mesma saída várias vezes: o inimigo espera por você ali.
+- Repetir de perto a mesma saída: o inimigo espera por você ali.
 - Usar macro para fazer a sequência. Programas e aparelhos não autorizados podem dar banimento permanente.

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Treino de teclas dos peeks</title>
+<style>
+:root{color-scheme:dark}body{font:17px/1.5 system-ui;margin:0;background:#14181c;color:#e8ecef}main{max-width:920px;margin:auto;padding:18px}
+h1{font-size:25px;margin:0}h2{font-size:18px;margin:24px 0 8px}p{margin:6px 0;color:#b8c2ca}
+button,select{font:inherit;padding:8px 14px;border-radius:7px;border:1px solid #46525c;background:#232b32;color:#fff;cursor:pointer}
+#seq{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.g{display:flex;gap:5px;padding:8px;border-radius:10px;background:#1d242a;border:2px solid #323c45}.g.fora{border-color:#ef5350}.g.feito{background:#1f6b3a}
+.k{width:46px;height:46px;border-radius:8px;background:#ffd400;color:#111;font:700 23px/46px system-ui;text-align:center}
+#res{font-size:21px;font-weight:600;min-height:66px}.bom{color:#66d98a}.ruim{color:#ff8a80}#pts{display:flex;gap:6px}#pts i{width:26px;height:26px;border-radius:50%;background:#323c45}#pts .s{background:#2f9c56}#pts .n{background:#c8443c}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 10px;border-bottom:1px solid #323c45;text-align:right}td:first-child,th:first-child{text-align:left}
+</style>
+<main>
+<h1>Treino de teclas dos peeks</h1>
+<p>Etapa 1 do plano: acertar a ordem, sem alvo. Comece <b>devagar</b>. Faça a sequência, solte tudo, espere 1 segundo e repita. Cada bloco tem 10 tentativas.</p>
+<p><select id="nome"></select> <button id="novo">Recomeçar bloco</button></p>
+<div id="seq"></div>
+<p>Teclas na mesma caixa: juntas. Borda vermelha: você ainda está aparecendo.</p>
+<div id="pts"></div><div id="res">Pode começar.</div>
+<h2>Seus blocos</h2><div id="hist"></div><p><button id="limpa">Apagar histórico</button></p>
+<p>Isto mede só a mão. Não mede mira nem quanto do corpo aparece no jogo.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+// n: nome; p: passos; e: passo em que começa a se esconder
+const S=[
+ {n:'Direita simples, sem E',p:['D','A'],e:1},{n:'Direita simples, com E',p:['DE','A'],e:1},
+ {n:'Clássico',p:['DC','E','AC'],e:2},{n:'Alto e baixo',p:['D','A','C','D','A'],e:1},
+ {n:'Bad boy, treino 1: só o C',p:['C','C'],e:1},{n:'Bad boy, treino 2: sem inclinar',p:['AC','DC'],e:1},
+ {n:'Bad boy, pela esquerda',p:['AC','Q','DC'],e:2},{n:'Bad boy, pela direita',p:['AC','DC','E'],e:1},{n:'Bad boy, 5 teclas',p:['AC','Q','DC','E'],e:2},
+ {n:'Sem mira e escopeta, esquerda',p:['QA','DC','C'],e:1},{n:'Escopeta, direita',p:['D','E','C','AC'],e:2},{n:'CDE CAQ',p:['D','C','E','A','C','Q'],e:3}];
+const PAUSA=700,JUNTO=80,BLOCO=10;
+function avalia(t,s){ // t=[[tecla,ms]] só com apertos
+  let i=0;const ini=[];let solto=0;
+  for(let g=0;g<s.p.length;g++){const falta=[...s.p[g]];const a=t[i]?.[1];
+    while(falta.length){const x=t[i];if(!x)return{ok:false,erro:`Faltou ${falta.join(' + ')} no passo ${g+1}.`};
+      const k=falta.indexOf(x[0]);if(k<0)return{ok:false,erro:`No passo ${g+1} era ${falta.join(' + ')} e veio ${x[0]}.`};falta.splice(k,1);solto=Math.max(solto,x[1]-a);i++}
+    ini.push(a)}
+  if(i<t.length)return{ok:false,erro:`Sobrou a tecla ${t[i][0]} no fim.`};
+  return{ok:true,total:t.at(-1)[1]-t[0][1],fora:ini[s.e]-ini[0],solto}}
+const mediana=l=>{const a=[...l].sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+function resumo(b){const c=b.filter(x=>x.ok);if(!c.length)return{certas:0,n:b.length};const f=c.map(x=>x.fora),m=mediana(f);
+  return{certas:c.length,n:b.length,fora:m,total:mediana(c.map(x=>x.total)),varia:mediana(f.map(x=>Math.abs(x-m))),solto:mediana(c.map(x=>x.solto))}}
+function conselho(r){if(r.certas<8)return'Diminua o ritmo no próximo bloco. A ordem vem antes da velocidade.';
+  if(r.solto>JUNTO)return'Ordem boa. Agora aperte juntas as teclas da mesma caixa.';
+  if(r.certas<9)return'Quase. Repita no mesmo ritmo.';
+  if(r.varia>r.fora*.15)return'Ordem certa. Agora repita sempre no mesmo ritmo.';
+  return'Passou! Acelere só um pouco no próximo bloco, ou leve para o jogo.'}
+let s=S[0],toques=[],timer=null,bloco=[];const baixas=new Set;
+const le=()=>JSON.parse(localStorage.treinoTeclas||'[]');
+function mostra(){$('seq').innerHTML=s.p.map((g,i)=>`<div class="g ${i<s.e?'fora':''}">${[...g].map(k=>`<span class="k">${k}</span>`).join('')}</div>`).join('→')}
+function pontos(){$('pts').innerHTML=Array.from({length:BLOCO},(_,i)=>`<i class="${bloco[i]?(bloco[i].ok?'s':'n'):''}"></i>`).join('')}
+function hist(){const l=le().filter(x=>x.nome===s.n).slice(-12).reverse();$('hist').innerHTML=l.length?'<table><tr><th>Quando</th><th>Certas</th><th>Até começar a esconder</th><th>Variação</th><th>Sequência toda</th></tr>'+l.map(r=>`<tr><td>${new Date(r.quando).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</td><td>${r.certas} de ${r.n}</td>${r.certas?`<td>${Math.round(r.fora)} ms</td><td>± ${Math.round(r.varia)} ms</td><td>${Math.round(r.total)} ms</td>`:'<td>–</td><td>–</td><td>–</td>'}</tr>`).join('')+'</table>':'<p>Nenhum bloco deste peek ainda.</p>'}
+function zera(){bloco=[];toques=[];clearTimeout(timer);mostra();pontos();hist()}
+function fecha(){if(!toques.length)return;const r=avalia(toques,s);toques=[];if(bloco.length>=BLOCO)bloco=[];bloco.push(r);pontos();mostra();
+  $('res').innerHTML=r.ok?`<span class="bom">Certo.</span> ${Math.round(r.fora)} ms até começar a esconder.`:`<span class="ruim">Errou.</span> ${r.erro}`;
+  if(bloco.length===BLOCO){const m=resumo(bloco);localStorage.treinoTeclas=JSON.stringify([...le(),{quando:Date.now(),nome:s.n,...m}]);hist();$('res').innerHTML+=`<br>${m.certas} de ${m.n}. ${conselho(m)}`}}
+addEventListener('keydown',e=>{const k=e.code.replace('Key','');if(!['Q','W','E','A','S','D','C'].includes(k)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();if(e.repeat||baixas.has(k))return;baixas.add(k);
+  const u=toques.at(-1);if(!(u&&u[0]===k&&e.timeStamp-u[1]<35))toques.push([k,e.timeStamp]); // gatilho rápido pode repicar a mesma tecla
+  let n=toques.length;document.querySelectorAll('.g').forEach((g,i)=>{n-=s.p[i].length;g.classList.toggle('feito',n>=0)});clearTimeout(timer);timer=setTimeout(fecha,PAUSA)});
+addEventListener('keyup',e=>baixas.delete(e.code.replace('Key','')));addEventListener('blur',()=>{baixas.clear();toques=[];clearTimeout(timer)});
+$('nome').innerHTML=S.map((x,i)=>`<option value="${i}">${x.n}`).join('');
+$('nome').onchange=e=>{s=S[e.target.value];e.target.blur();$('res').textContent='Pode começar.';zera()};$('novo').onclick=e=>{e.target.blur();zera()};
+$('limpa').onclick=()=>{if(confirm('Apagar o histórico de todos os peeks?')){localStorage.removeItem('treinoTeclas');hist()}};
+zera();
+</script></html>

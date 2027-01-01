@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Medidor de peek</title>
+<style>
+:root{color-scheme:dark}body{font:16px/1.5 system-ui;margin:0;background:#14181c;color:#e8ecef}main{max-width:1180px;margin:auto;padding:16px}
+h1{font-size:24px;margin:0}h2{font-size:18px;margin:22px 0 8px}p{margin:6px 0;color:#b8c2ca}
+button,select,input{font:inherit;padding:7px 12px;border-radius:7px;border:1px solid #46525c;background:#232b32;color:#fff}button{cursor:pointer}button:hover{background:#303b44}
+button.ok{background:#1f6b3a;border-color:#2f9c56}button:disabled{opacity:.4;cursor:default}input[type=number]{width:74px}
+.l{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}#pal{position:relative;background:#000;line-height:0}video,#cam{width:100%}#cam{position:absolute;inset:0;height:100%;cursor:crosshair}
+#graf{width:100%;height:130px;background:#0c0f12;border-radius:7px}table{border-collapse:collapse;width:100%}td,th{padding:5px 10px;border-bottom:1px solid #323c45;text-align:right}td:first-child,th:first-child{text-align:left}
+#aviso{min-height:26px;color:#ffd54a;font-weight:600}.v{color:#66d98a;font-weight:700}
+</style>
+<main>
+<h1>Medidor de peek</h1>
+<p>Use a gravação do <b>replay visto do lugar do inimigo</b>, com a câmera parada. O vídeo não sai do seu computador.</p>
+<div class="l"><input type="file" id="arq" accept="video/*"> Velocidade do replay <select id="vel"><option value="1">1x</option><option value="0.5">0,5x</option><option value="0.25">0,25x</option></select></div>
+<div id="pal"><video id="v" muted playsinline controls></video><canvas id="cam" hidden></canvas></div>
+<div class="l"><button id="b1">1. Marcar a área</button><button id="b2">2. Aqui estou escondido</button><button id="b3">3. Aqui estou de corpo inteiro</button><button data-p="-1">◀ quadro</button><button data-p="1">quadro ▶</button><button data-p="-30">◀◀</button><button data-p="30">▶▶</button></div>
+<div class="l">Medir de <input type="number" id="t0" step="0.1" min="0" value="0"> s até <input type="number" id="t1" step="0.1" min="0"> s
+Sensibilidade <input type="range" id="lim" min="12" max="90" value="36"> <button id="b4" class="ok">4. Medir</button></div>
+<div id="aviso"></div><canvas id="graf" width="1150" height="130"></canvas>
+<h2>Saídas encontradas</h2><div id="tab"></div>
+<div class="l">Peek <select id="nome"></select> Situação <input id="sit" value="parede, 25 m" size="16"> <button id="b5" class="ok">5. Guardar esta medição</button></div>
+<h2>Comparação</h2><div id="comp"></div>
+<div class="l"><button id="exp">Salvar resultados em arquivo</button><button id="limpa">Apagar tudo</button></div>
+<p><b>Risco</b> = quanto do corpo apareceu × por quanto tempo. <b>Nota</b> = acertos ÷ risco. Só há vencedor quando a diferença se mantém em 99% das contas de sorteio, com 10 saídas ou mais de cada.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),v=$('v'),cam=$('cam'),W=160; // 160 de largura: a média dos pontos apaga o chuvisco da compressão
+const PEEKS=['Direita com E','Direita sem E','Esquerda com Q','Esquerda sem Q','Clássico','Bad boy 5 teclas','Bad boy 4 teclas','CDE CAQ','AD','Alto e baixo','Dois lados','Ver e atirar','Escopeta direita','Escopeta esquerda','Sem mira esquerda'];
+$('nome').innerHTML=PEEKS.map(p=>`<option>${p}`).join('');
+let roi=null,base=null,cheio=0,quadros=[],saidas=[],FPS=60;
+const num=(x,c=2)=>Number(x).toFixed(c).replace('.',','),diz=t=>$('aviso').textContent=t;
+
+// ---------- contas (sem tela, para poder testar) ----------
+function diferenca(a,b,lim){let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>lim)n++;return n}
+function achaSaidas(q,vel=1,min=.01,junta=.07,dura=.03){ // q=[[t,fração]]
+  const r=[];let s=null;
+  for(let i=0;i<q.length;i++){const[t,f]=q[i],dt=Math.min(i+1<q.length?q[i+1][0]-t:(i?t-q[i-1][0]:0),.1);
+    if(f>=min){if(s&&t-s.fim>junta){r.push(s);s=null}if(!s)s={ini:t,fim:t,max:0,risco:0};s.fim=t+dt;s.max=Math.max(s.max,f);s.risco+=f*dt}}
+  if(s)r.push(s);
+  return r.map(s=>({ini:s.ini,tempo:(s.fim-s.ini)*vel,max:Math.min(s.max,1),risco:s.risco*vel,acertos:0})).filter(s=>s.tempo>=dura*vel)}
+const soma=(l,k)=>l.reduce((a,b)=>a+b[k],0),media=(l,k)=>soma(l,k)/l.length,desvio=(l,k)=>{const m=media(l,k);return Math.sqrt(l.reduce((a,b)=>a+(b[k]-m)**2,0)/Math.max(1,l.length-1))};
+const nota=l=>soma(l,'acertos')/Math.max(soma(l,'risco'),1e-9);
+function chance(a,b,f,menor,n=4000){let g=0;const s=l=>Array.from(l,()=>l[Math.random()*l.length|0]);for(let i=0;i<n;i++){const d=f(s(a))-f(s(b));g+=d===0?.5:(menor?d<0:d>0)}return g/n}
+
+// o que muda na imagem mesmo com o corpo escondido: desconta de todos os quadros
+function semRuido(q,cheio){const o=q.map(x=>x[1]).sort((a,b)=>a-b),fundo=o[o.length*.1|0]||0,topo=o.slice(0,Math.max(1,o.length*.2|0)).at(-1)-fundo;
+  return{fundo:fundo/cheio,piso:Math.max(.02,2*topo/cheio),q:q.map(([t,n])=>[t,Math.max(0,n-fundo)/Math.max(1,cheio-fundo)])}}
+
+// a cada 2,5 s o corpo some pelo menos um instante; se a diferença não cai, foi a câmera que mexeu
+function camera(q,cheio,fundo){const m={};for(const[t,n]of q){const k=Math.floor((t-q[0][0])/2.5);(m[k]??=[]).push(n)}
+  for(const k in m)if(m[k].length>40&&Math.min(...m[k])/cheio-fundo>.1)return q[0][0]+k*2.5;return null}
+
+// ---------- leitura do vídeo ----------
+const tela=new OffscreenCanvas(W,W),tx=tela.getContext('2d',{willReadFrequently:true});
+function pega(){const[x,y,w,h]=roi,e=W/Math.max(w,h),L=Math.max(8,Math.round(w*e)),A=Math.max(8,Math.round(h*e));tx.filter='blur(1px)';tx.imageSmoothingQuality='high';tx.drawImage(v,x,y,w,h,0,0,L,A);return tx.getImageData(0,0,L,A).data}
+const vai=t=>new Promise(r=>{v.addEventListener('seeked',r,{once:true});v.currentTime=t});
+$('arq').onchange=e=>{const f=e.target.files[0];if(f)abre(f)};
+function abre(f){v.src=URL.createObjectURL(f);roi=base=null;cheio=0;quadros=[];saidas=[];tabela();return new Promise(r=>v.onloadedmetadata=()=>{$('t1').value=isFinite(v.duration)?v.duration.toFixed(1):'';diz('Vídeo aberto. Agora marque a área onde o corpo aparece.');r()})}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{v.pause();v.currentTime+=b.dataset.p/FPS});
+let ini=null;
+function ponto(e){const r=cam.getBoundingClientRect();return[(e.clientX-r.x)/r.width*v.videoWidth,(e.clientY-r.y)/r.height*v.videoHeight]}
+function desenhaRoi(a){cam.width=v.videoWidth;cam.height=v.videoHeight;const c=cam.getContext('2d');if(a){c.strokeStyle='#ffd400';c.lineWidth=4;c.strokeRect(...a)}}
+$('b1').onclick=()=>{v.pause();cam.hidden=false;desenhaRoi(roi);diz('Arraste um retângulo: pegue a quina e o espaço onde o corpo aparece, sem arma nem texto da tela.')};
+cam.onpointerdown=e=>{ini=ponto(e);cam.setPointerCapture(e.pointerId)};
+const ret=e=>{const p=ponto(e);return[Math.min(ini[0],p[0]),Math.min(ini[1],p[1]),Math.abs(p[0]-ini[0]),Math.abs(p[1]-ini[1])]};
+cam.onpointermove=e=>{if(ini)desenhaRoi(ret(e))};
+cam.onpointerup=e=>{const r=ret(e);ini=null;if(r[2]<12||r[3]<12)return diz('Área pequena demais. Tente de novo.');roi=r;base=null;cheio=0;cam.hidden=true;diz('Área marcada. Vá a um quadro em que o corpo NÃO aparece e clique em 2.')};
+function esconde(){if(!roi)return diz('Primeiro marque a área (1).');v.pause();base=pega().slice();cheio=0;diz('Certo. Vá a um quadro em que o corpo aparece inteiro, na mesma distância, e clique em 3.')}
+function inteiro(){if(!base)return diz('Primeiro marque o quadro escondido (2).');v.pause();cheio=diferenca(pega(),base,+$('lim').value);diz(cheio<40?'Não vi diferença. Confira o quadro ou diminua a sensibilidade.':'Pronto. Escolha o trecho e clique em 4.')}
+$('b2').onclick=esconde;$('b3').onclick=inteiro;
+async function mede(){
+  if(cheio<40)return diz('Faça os passos 1, 2 e 3 antes.');
+  const a=+$('t0').value,b=Math.min(+$('t1').value||1e9,isFinite(v.duration)?v.duration:1e9),lim=+$('lim').value,vel=+$('vel').value;
+  if(b<=a)return diz('O fim precisa vir depois do começo.');
+  $('b4').disabled=true;quadros=[];let perdidos=0,ult=null;v.pause();await vai(a);diz('Medindo… não troque de aba.');
+  await new Promise(ok=>{let parou=false;const fim=()=>{if(!parou){parou=true;v.pause();ok()}};
+    const passo=(n,m)=>{if(parou)return;if(m.mediaTime>=b)return fim();if(ult!=null&&m.presentedFrames-ult>1)perdidos+=m.presentedFrames-ult-1;ult=m.presentedFrames;
+      quadros.push([m.mediaTime,diferenca(pega(),base,lim)]);v.requestVideoFrameCallback(passo)};
+    v.requestVideoFrameCallback(passo);v.addEventListener('ended',fim,{once:true});v.playbackRate=1;v.play();setTimeout(fim,(b-a)*1000*1.5+8000)});
+  $('b4').disabled=false;
+  const d=quadros.slice(1).map((q,i)=>q[0]-quadros[i][0]).sort((x,y)=>x-y);FPS=d.length?1/d[d.length>>1]:60;
+  const sr=semRuido(quadros,cheio);const mexeu=camera(quadros,cheio,sr.fundo);quadros=sr.q;saidas=achaSaidas(quadros,vel,sr.piso);grafico();tabela();
+  const inicio=sr.fundo>.35;
+  if(mexeu!=null){saidas=[];tabela();diz(`Não deu para medir: a partir de ${num(mexeu,1)} s a câmera se mexeu ou o corpo ficou fora mais de 2,5 s. Meça os trechos separados e refaça os passos 2 e 3.`);return saidas}
+  diz(`${saidas.length} saídas em ${quadros.length} quadros (${num(FPS,0)} por segundo). Cada tempo pode errar até ${num(2000*vel/FPS,0)} ms.`+(perdidos>quadros.length*.03?` Atenção: ${perdidos} quadros perdidos; feche outros programas e repita.`:'')+(inicio?' Atenção: o fundo mudou muito; a câmera pode ter se mexido. Refaça o passo 2 ou aumente a sensibilidade.':''));
+  return saidas}
+$('b4').onclick=mede;
+function grafico(){const g=$('graf'),c=g.getContext('2d');c.clearRect(0,0,g.width,g.height);if(!quadros.length)return;const a=quadros[0][0],b=quadros.at(-1)[0]||1;c.fillStyle='#ef5350';quadros.forEach(([t,f])=>{const h=Math.min(f,1)*125;c.fillRect((t-a)/(b-a)*g.width,130-h,Math.max(1.5,g.width/quadros.length),h)})}
+function tabela(){$('tab').innerHTML=saidas.length?'<table><tr><th>Saída</th><th>Começa em</th><th>Tempo exposto</th><th>Corpo à vista (máx.)</th><th>Risco</th><th>Acertos</th><th></th></tr>'+saidas.map((s,i)=>`<tr><td>${i+1}</td><td>${num(s.ini,2)} s</td><td>${num(s.tempo*1000,0)} ms</td><td>${num(s.max*100,0)}%</td><td>${num(s.risco*100,2)}</td><td><input type="number" min="0" max="30" value="${s.acertos}" data-i="${i}"></td><td><button data-x="${i}">tirar</button></td></tr>`).join('')+'</table>':'<p>Nada medido ainda.</p>';
+  document.querySelectorAll('[data-i]').forEach(e=>e.onchange=()=>saidas[e.dataset.i].acertos=Math.max(0,+e.value||0));
+  document.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{saidas.splice(e.dataset.x,1);tabela()})}
+const le=()=>JSON.parse(localStorage.medidorPeek||'[]'),grava=l=>localStorage.medidorPeek=JSON.stringify(l);
+function guarda(){if(!saidas.length)return diz('Meça antes de guardar.');const l=le();l.push({quando:new Date().toISOString(),peek:$('nome').value,situacao:$('sit').value.trim(),fps:Math.round(FPS),saidas});grava(l);saidas=[];tabela();compara();diz('Guardado.')}
+$('b5').onclick=guarda;
+function veredito(a,b,na,nb){ // compara o risco; a nota só quando há acertos
+  if(a.length<10||b.length<10)return`${na} × ${nb}: faltam saídas (mínimo de 10 de cada; o ideal é 30).`;
+  const acha=(f,menor,txt)=>{const p=chance(a,b,f,menor);return p>=.99?`<span class="v">${na}</span> ${txt}`:p<=.01?`<span class="v">${nb}</span> ${txt}`:null};
+  const r=acha(l=>media(l,'risco'),true,'arrisca menos'),n=soma(a,'acertos')+soma(b,'acertos')?acha(nota,false,'tem a melhor nota')||'nota: empate':'sem acertos anotados';
+  return`${na} × ${nb}: ${r||'risco: empate'}; ${n}.`}
+const limpo=t=>t.replace(/[<>&]/g,'');
+function compara(){const s={};le().forEach(m=>((s[limpo(m.situacao)]??={})[limpo(m.peek)]??=[]).push(...m.saidas));let h='';
+  for(const k in s){const g=Object.entries(s[k]).sort((a,b)=>media(a[1],'risco')-media(b[1],'risco'));
+    h+=`<h2>${k}</h2><table><tr><th>Peek</th><th>Saídas</th><th>Tempo exposto</th><th>Corpo à vista</th><th>Risco</th><th>Acertos por saída</th><th>Nota</th></tr>`+g.map(([n,l])=>`<tr><td>${n}</td><td>${l.length}</td><td>${num(media(l,'tempo')*1000,0)} ± ${num(desvio(l,'tempo')*1000,0)} ms</td><td>${num(media(l,'max')*100,0)}%</td><td>${num(media(l,'risco')*100,2)}</td><td>${num(media(l,'acertos'),1)}</td><td>${num(nota(l)/100,2)}</td></tr>`).join('')+'</table>';
+    for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)h+=`<p>${veredito(g[i][1],g[j][1],g[i][0],g[j][0])}</p>`}
+  $('comp').innerHTML=h||'<p>Guarde pelo menos duas medições para comparar.</p>'}
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(le(),null,1)],{type:'application/json'}));a.download='medicoes-de-peek.json';a.click()};
+$('limpa').onclick=()=>{if(confirm('Apagar todas as medições guardadas?')){localStorage.removeItem('medidorPeek');compara()}};
+tabela();compara();
+</script></html>

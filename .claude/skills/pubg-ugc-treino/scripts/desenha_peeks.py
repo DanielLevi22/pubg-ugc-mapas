@@ -17,6 +17,7 @@ COBERTURA = {
     "muro": ([(0, 89), (L, 89), (L, 160), (0, 160)], (192, 74)),
     "rampa esquerda": ([(40, 122), (L, 48), (L, 160), (40, 160)], (48, 88)),
     "rampa direita": ([(0, 48), (220, 122), (220, 160), (0, 160)], (212, 88)),
+    "arvore": ([(90, 18), (170, 18), (170, 160), (90, 160)], (222, 112)),
     "nada": ([(0, 18), (40, 18), (40, 160), (0, 160)], (205, 112))}
 
 
@@ -43,10 +44,11 @@ def boca(x, agacha, inclina, m=1):
 def cena(i, p):
     """p = dict(cob, x, agacha, inclina, teclas='DC' ou 'D>C>E', tiro, circulo, texto)"""
     poli, (ix, iy) = COBERTURA[p["cob"]]
+    ix, iy = p.get("alvo", (ix, iy))
     pts = " ".join(f"{a},{b}" for a, b in poli)
     fora = f"M0,0H{L}V{A}H0Z M" + " L".join(f"{a},{b}" for a, b in poli) + "Z"
-    args, m = (p["x"], p.get("agacha", 0), p.get("inclina", 0)), -1 if "esquerda" in p["cob"] else 1
-    if p["cob"] in ("direita", "esquerda", "nada"):  # ao lado da parede alta não há nada tapando, nem as pernas
+    args, m = (p["x"], p.get("agacha", 0), p.get("inclina", 0)), p.get("ombro", -1 if "esquerda" in p["cob"] else 1)
+    if p["cob"] in ("direita", "esquerda", "arvore", "nada"):  # ao lado da parede alta não há nada tapando, nem as pernas
         xs = [a for a, _ in poli]
         pts_clip = f'M{min(xs)},0H{max(xs)}V{A}H{min(xs)}Z'
         fora = f"M0,0H{L}V{A}H0Z {pts_clip}"
@@ -63,8 +65,11 @@ def cena(i, p):
          f'<g clip-path="url(#f{i})">{boneco(*args, ("#ef3b2d", "#c22318", "#ff8a70"), m)}</g>']
     if p.get("tiro"):
         bx, by = boca(*args, m)
-        s.append(f'<path d="M{bx:.0f},{by:.0f}L{ix},{iy-12}" stroke="#ffb300" stroke-width="3" stroke-dasharray="7 5"/>'
+        fx, fy = p.get("bate", (ix, iy - 12))
+        s.append(f'<path d="M{bx:.0f},{by:.0f}L{fx},{fy}" stroke="#ffb300" stroke-width="3" stroke-dasharray="7 5"/>'
                  f'<circle cx="{bx:.0f}" cy="{by:.0f}" r="7" fill="#ffd54a" stroke="#ff8f00" stroke-width="2"/>')
+        if "bate" in p:
+            s.append(f'<path d="M{fx-8},{fy-8}l16,16m0,-16l-16,16" stroke="#c62828" stroke-width="5" stroke-linecap="round"/>')
     if "circulo" in p:
         cx, cy = p["circulo"]
         s.append(f'<circle cx="{cx}" cy="{cy}" r="10" fill="none" stroke="#ffd400" stroke-width="4"/>')
@@ -134,6 +139,28 @@ PEEKS = {
         q("direita", 104, 0, 0, "A", "1. Segura A|colado na quina, mira aberta", ESC),
         q("direita", 120, 0, 0, "A>D", "2. Toca D sem soltar o A|aparece um pedaço e atira", EXP, tiro=1),
         q("direita", 104, 0, 0, "A", "3. Solta o D|o A puxa de volta", ESC)],
+    "direita-sem-inclinar": [
+        q("direita", 98, 0, 0, "", "1. Em pé, colado na quina|mira aberta, reta", ESC),
+        q("direita", 117, 0, 0, "D", "2. D, um passinho, sem E|atira rente à quina", ("QUASE NADA", "#ef6c00"), tiro=1),
+        q("direita", 98, 0, 0, "A", "3. A|volta", ESC)],
+    "alto-e-baixo": [
+        q("direita", 112, 0, 18, "DE", "1. D + E|sai em pé e atira", EXP, tiro=1),
+        q("direita", 98, 0, 0, "A", "2. Solta o E, A|volta inteiro para trás", ESC),
+        q("direita", 98, 1, 0, "C", "3. C|agacha escondido", ESC),
+        q("direita", 112, 1, 18, "DE", "4. D + E|sai baixo; ele ainda mira alto", EXP, tiro=1)],
+    "dois-lados": [
+        q("arvore", 154, 0, 18, "DE", "1. D + E|sai pela direita e atira", EXP, tiro=1),
+        q("arvore", 130, 0, 0, "A", "2. Solta o E, A|volta para trás do tronco", ESC),
+        q("arvore", 106, 0, -18, "QA", "3. A + Q|sai pela esquerda e atira", EXP, tiro=1, ombro=-1, alvo=(38, 112)),
+        q("arvore", 130, 0, 0, "D", "4. Solta o Q, D|volta", ESC)],
+    "ver-e-atirar": [
+        q("arvore", 154, 0, 18, "DE", "1. Saída rápida só para ver|não atira", EXP),
+        q("arvore", 130, 0, 0, "A", "2. Volta|já sabe onde ele está", ESC),
+        q("arvore", 124, 0, 0, "A", "3. Muda de lado escondido|leva a mira para o lugar dele", ESC, ombro=-1),
+        q("arvore", 106, 0, -18, "QA", "4. Sai por outro ângulo|mira pronta: atira", EXP, tiro=1, ombro=-1, alvo=(38, 112))],
+    "bala-no-batente": [
+        dict(cob="esquerda", x=176, inclina=-12, ombro=1, bate=(138, 84), circulo=(138, 84), texto="Errado|você o vê, mas a bala bate na quina", selo=("ERRADO", "#c62828"), tiro=1),
+        dict(cob="esquerda", x=140, inclina=-20, circulo=(55, 98), texto="Certo|saiu até o círculo cair no inimigo", selo=("CERTO", "#2e7d32"), tiro=1)],
     "erros": [
         dict(cob="direita", x=116, inclina=18, texto="Certo|só cabeça e ombro de fora", selo=("CERTO", "#2e7d32"), tiro=1),
         dict(cob="nada", x=112, inclina=0, texto="Errado|o corpo inteiro de fora", selo=("ERRADO", "#c62828"), tiro=1),

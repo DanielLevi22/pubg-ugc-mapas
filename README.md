@@ -23,6 +23,8 @@ Feitos para a versão **2612.1.1** do jogo.
 
 - [O que treinar](docs/o-que-treinar.md): as oito habilidades e uma rotina de 15 a 20 minutos.
 - [Peeks](docs/peeks.md): desenhos passo a passo e teclas de cada técnica, para FPP e TPP.
+- [Plano de treino](docs/plano-de-treino.md): seis etapas, da sequência de teclas à velocidade, com metas e sessão de 30 minutos.
+- [Teste de peek](docs/teste-de-peek.md): como medir, com número, qual peek funciona melhor para você.
 - [Teclado Wooting](docs/teclado-wooting.md): como ver a configuração de um jogador pelo código do perfil.
 - [Todos os guias](docs/README.md), incluindo como criar mapas.
 
@@ -160,6 +162,7 @@ mapa-porto/       mapa Porto: arquivos .pugc, script e imagens
 mapa-armazem/     mapa Armazém
 mapa-peek/        treino de peek: arquivo .pugc, script e imagens
 mapa-recuo/       treino de recuo e ficha de montagem
+ferramentas/      medidor de peek (em vídeo) e treino de teclas
 docs/             guias para jogar melhor e plano do site
 .claude/skills/   guia, medidas e ferramentas (também usados pelo Claude Code)
 ```
