@@ -2,7 +2,7 @@
 
 Aqui a gente troca opinião por número. Você joga e grava; o [Medidor de peek](../ferramentas/medidor-de-peek/medidor.html) conta quadro a quadro quanto do seu corpo o inimigo viu e por quanto tempo.
 
-**Situação em 01/01/2027:** o medidor está pronto. Falta confirmar se o Modo Treino grava replay. Se não gravar, o mesmo teste vale numa partida comum.
+**Situação em 01/01/2027:** o medidor está pronto, mas **este teste está parado**. Jogamos um Modo Treino e dois TDM com o replay ligado, e o jogo não criou nenhum arquivo. Ainda não tentamos reiniciar o jogo nem uma partida comum. Enquanto isso, siga o [plano de treino](plano-de-treino.md).
 
 ## Os três números
 

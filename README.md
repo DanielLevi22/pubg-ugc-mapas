@@ -15,6 +15,7 @@ Mapas personalizados de PUBG para jogar com os amigos: arenas de equipe contra e
 | **Porto** ⭐ | TDM até 4x4 | Cais com navio, guindastes, trem e contêineres coloridos, e um armazém fechado no centro | [mapa-porto](mapa-porto) |
 | **Armazém** | TDM até 4x4 | Galpão industrial inspirado no Warehouse do PUBG Mobile | [mapa-armazem](mapa-armazem) |
 | **Peek** ⭐ | Treino | Cinco postos para sair da cobertura, atirar e voltar, com bots que também fazem peek | [mapa-peek](mapa-peek) |
+| **Quina da Direita** | Treino | Peek pela direita em três exercícios, com uma prova de 10 bots que dá pontos e tempo | [mapa-quina-direita](mapa-quina-direita) |
 | **Recuo** | Treino | Área para controlar o recuo de Beryl, AUG, Mk12 e Dragunov | [mapa-recuo](mapa-recuo) |
 
 Feitos para a versão **2612.1.1** do jogo.
@@ -32,7 +33,7 @@ Feitos para a versão **2612.1.1** do jogo.
 
 **Você precisa de** PUBG no PC. Quem cria a sala precisa do BATTLEGROUNDS Plus.
 
-1. **Baixe** um arquivo `.pugc`. Para o Templo, escolha pelo número de rodadas: [3](mapa-templo/templo-3rodadas.pugc), [5](mapa-templo/templo-5rodadas.pugc) ou [7](mapa-templo/templo-7rodadas.pugc). Para a Vila: [3](mapa-vila/vila-3rodadas.pugc), [5](mapa-vila/vila-5rodadas.pugc) ou [7](mapa-vila/vila-7rodadas.pugc). Para o Porto: [3](mapa-porto/porto-3rodadas.pugc), [5](mapa-porto/porto-5rodadas.pugc) ou [7](mapa-porto/porto-7rodadas.pugc). Para o treino de peek: [peek.pugc](mapa-peek/peek.pugc). Na página do arquivo, use o botão de download.
+1. **Baixe** um arquivo `.pugc`. Para o Templo, escolha pelo número de rodadas: [3](mapa-templo/templo-3rodadas.pugc), [5](mapa-templo/templo-5rodadas.pugc) ou [7](mapa-templo/templo-7rodadas.pugc). Para a Vila: [3](mapa-vila/vila-3rodadas.pugc), [5](mapa-vila/vila-5rodadas.pugc) ou [7](mapa-vila/vila-7rodadas.pugc). Para o Porto: [3](mapa-porto/porto-3rodadas.pugc), [5](mapa-porto/porto-5rodadas.pugc) ou [7](mapa-porto/porto-7rodadas.pugc). Para o treino de peek: [peek.pugc](mapa-peek/peek.pugc). Para a Quina da Direita, com a prova: [quina-prova.pugc](mapa-quina-direita/quina-prova.pugc). Na página do arquivo, use o botão de download.
 2. **Copie** para a pasta `%localappdata%\TslGame\Saved\UGC` (cole esse caminho na barra do Explorador de Arquivos). Se ela não existir, entre uma vez em uma sala UGC.
 3. **Crie a sala** no jogo: Jogar > Partida Personalizada > UGC Alpha > Criar. Em versões recentes pode aparecer "Playgrounds".
 4. **Carregue o mapa** com `F10`.
@@ -143,6 +144,7 @@ python mapa-vila/gerar_vila.py 5         # Vila com 5 rodadas
 python mapa-porto/gerar_porto.py 5       # Porto com 5 rodadas
 python mapa-armazem/gerar_armazem.py 7   # Armazém com 7 rodadas
 python mapa-peek/gerar_peek.py           # treino de peek
+python mapa-quina-direita/gerar_prova.py # quina da direita, com a prova
 ```
 
 O arquivo sai na mesma pasta do script. Para mudar o mapa, edite o script: as medidas estão em metros e cada trecho tem um comentário.
@@ -161,6 +163,7 @@ mapa-vila/        mapa Vila: arquivos .pugc, script e imagens
 mapa-porto/       mapa Porto: arquivos .pugc, script e imagens
 mapa-armazem/     mapa Armazém
 mapa-peek/        treino de peek: arquivo .pugc, script e imagens
+mapa-quina-direita/  peek pela direita e prova com pontos: arquivos .pugc, scripts e imagens
 mapa-recuo/       treino de recuo e ficha de montagem
 ferramentas/      medidor de peek (em vídeo) e treino de teclas
 docs/             guias para jogar melhor e plano do site

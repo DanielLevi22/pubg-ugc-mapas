@@ -186,13 +186,33 @@ O campo segue as seis etapas de `docs/plano-de-treino.md`; cada estação diz qu
 
 | Ordem | Estação | Etapas | Aproveita | Depende de |
 |---|---|---|---|---|
-| 1 | **Quina da direita:** com e sem E; depois ver e atirar | 2, 3 | P1 do `mapa-peek`, com vermelho mais colado | teste 1 (`docs/teste-de-peek.md`) |
+| 1 | **Quina da direita:** com e sem E; depois ver e atirar | 2, 3 | P1 do `mapa-peek`, com vermelho mais colado | aprovação das imagens |
 | 2 | **Dois lados:** tronco ou bloco estreito, alvo alternado | 2, 4 | bot com teletransporte | – |
 | 3 | **Bad boy em etapas:** muro baixo, vermelho à esquerda e à direita (subir e descer sem sair do lugar) | 1, 2, 3 | P4 | teste 3 |
 | 4 | **Três distâncias:** primeira bala, rajada, tiro a tiro e dois alvos | 3, 4 | posto 2 do Peek Avançado | – |
 | 5 | **Parou, pagou:** dano em quem fica fora depois do abate | 5 | `OnDeath` do bot → #10 → #17 | #10 não conta menos de 1 s |
 | 6 | **Granada e entrada** | 4, 6 | – | – |
 | 7 | **Prova:** 60 s, tudo sorteado | 5, 6 | posto 5 do Peek Avançado | 1 a 5 aprovadas |
+
+**Estação 1, Quina da direita: `mapa-quina-direita/quina.pugc`, mapa completo esperando o teste do usuário (2027-01-01).**
+
+- `gerar_quina.py` monta; cenário e painel em `prototipo.py`; mesas, relógios e roupas vêm do `mapa-peek` (só os dispositivos citados em `FICA`, com números novos). `simula.py` testa os botões. 388 dispositivos.
+- SAIDA (bot parado), PRIMEIRA BALA (bot que sai e volta) e VER E ATIRAR (parado em 1 de 4 lugares). DIST 15, 25 ou 40 vale para os dois primeiros; VEL, só para PRIMEIRA BALA. Um bot por vez.
+- **AMARELO 60, 45 ou 30 cm em botões:** a largura certa não saiu do teste, e escolher virou treino progressivo. Começa em 60.
+- Lugares de bot: 15 m, 25 m (as duas pontas) e 40 m. `esconde.py`: 0% à vista no verde; todos à vista com o olho 12 cm fora da quina.
+- **Visto no jogo com `teste-quina.pugc` (dois prints):** o usuário achou "muito bom" como os bots aparecem; bot morre e nasce outro em outro lugar; luzes #6 acendem. Não se sabe se o primeiro bot nasceu sozinho ou pelo botão.
+- **Erro do teste:** luz 0 apagada com 10 a 60 acesas. Causa provável: o relógio de apagar, iniciado numa volta, disparou com o jogador já fora de novo. Não usar aquelas luzes como medida.
+- O usuário confirmou que os bots funcionam no mapa completo ("sobre a pergunta dos bots, está funcionando", 2027-01-01).
+- **PROVA: `quina-prova.pugc`, arquivo separado, na pasta do jogo; 1ª prova jogada em 2027-01-01, versão corrigida esperando novo teste.** `gerar_prova.py` acrescenta o botão PROVA sem mudar os três exercícios. 437 dispositivos.
+  - 10 bots, um por vez, em 1 de 4 lugares; contagem de 5 s. Até 1 s +5, até 2 s +3, depois +1; cabeça +2; bala perdida −1; vermelho −3. Máximo 70.
+  - O bot nasce escondido e aparece 1,3 s depois por teletransporte, pois recém-nascido é invencível por 1 s. O #46 só anda com bot à mostra. Um acerto mata (#31 em 1000%).
+  - Bala perdida: #19 com a forma "Cube" (`Baltic_BarrierSand01`, 1,61 x 1,6 x 1,31 m, frente 92% sólida) esticada na ponta da parede, nas três paredes dos bots e no fundo. Bala no chão ou na parede lateral não conta. Bala depois do abate não conta (na 1ª versão contava e custou 25 pontos ao usuário).
+  - Conferido só fora do jogo: `valida.py` sem erros; `simula.py prova [semente]` em 7 sementes, com placar e tempo batendo com conta à parte.
+  - **Confirmado em vídeo:** #31 em 1000% mata com um acerto; #46 pausa, retoma e fica na tela (o nome do dispositivo aparece ao jogador); #19 esticado conta cada bala; vários #1 somam no mesmo placar, que aceita negativo; #10 mostra a contagem. A conta feita bala por bala fechou igual ao placar.
+  - **Falha vista e corrigida:** #13 apontado para a equipe de um bot já morto trouxe o morto de volta, em pé e sem roupa, e ele valeu um abate. Agora cada #13 só liga com o bot dele vivo. Confirmado no vídeo da prova 2: sem fantasma, e bala depois do abate não desconta. O bônus de cabeça ainda não apareceu em nenhum vídeo.
+  - Cada bot da prova nasce até 90 vezes por partida.
+  - Falha achada pelo simulador em `quina.pugc`: LIMPAR não tira bot nascido há menos de 1 s. Corrigida só na prova (`LIMPA_DE_NOVO`); levar para `gerar_quina.py` quando mexer nele.
+- A responder: inclinar com E, sem andar, dá dano com amarelo em 30? Dá para sair sem dano com 30?
 
 Regra: uma estação só entra na seguinte etapa depois de aprovada no jogo. A velocidade dos bots (1 a 7) é o degrau da etapa 5.
 
